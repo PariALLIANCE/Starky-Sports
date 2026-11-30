@@ -4482,19 +4482,31 @@ refresh();
   }
   function fdt(v){return new Date(v).toLocaleString('fr-FR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
   function left(){var ms=new Date(A.ends_at)-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return(d?d+' j ':'')+h+' h '+m+' min'}
-  function on(){return !!A.active&&new Date(A.ends_at)>new Date()}
+  function adm(){return !!A.active&&A.plan==='admin'}function on(){return adm()||(!!A.active&&new Date(A.ends_at)>new Date())}
 
   /* badge premium + temps restant */
   function paint(){
     var ok=on(),pb=$('account-plan-badge'),ss=$('sub-status'),hb=$('prem-badge');
     if(!hb){var ht=$('header-title');if(ht&&ht.parentNode){hb=document.createElement('span');hb.id='prem-badge';hb.className='prem-badge';hb.innerHTML='<i class="fas fa-crown"></i> Premium';ht.parentNode.insertBefore(hb,ht.nextSibling)}}
     if(hb)hb.hidden=!ok;
-    if(pb){pb.classList.toggle('premium',ok);pb.innerHTML=ok?'<i class="fas fa-crown"></i> ':'<i class="fas fa-check-circle"></i> ';pb.append(ok?'Premium '+(PN[A.plan]||A.plan)+' · expire le '+fdt(A.ends_at):'Plan gratuit actif')}
+    if(pb){pb.classList.toggle('premium',ok);pb.innerHTML=ok?'<i class="fas fa-crown"></i> ':'<i class="fas fa-check-circle"></i> ';pb.append(ok?(adm()?'Administrateur · accès illimité':'Premium '+(PN[A.plan]||A.plan)+' · expire le '+fdt(A.ends_at)):'Plan gratuit actif')}
     if(ss){ss.classList.toggle('on',ok);ss.textContent='';var b=document.createElement('b');
-      b.textContent=ok?'Premium '+(PN[A.plan]||A.plan)+' · reste '+left():'Aucun abonnement actif';
-      ss.append(b,ok?'Expire le '+fdt(A.ends_at)+'. Pour prolonger ou changer de formule, rendez-vous dans Starky-ECO › Services.':'Le paiement se fait dans Starky-ECO › Services › Starky-Sports. Il est validé ici automatiquement.')}
+      b.textContent=ok?(adm()?'Administrateur · accès illimité':'Premium '+(PN[A.plan]||A.plan)+' · reste '+left()):'Aucun abonnement actif';
+      ss.append(b,ok?(adm()?'Aucun abonnement nécessaire.':'Expire le '+fdt(A.ends_at)+'. Pour prolonger ou changer de formule, rendez-vous dans Starky-ECO › Services.'):'Le paiement se fait dans Starky-ECO › Services › Starky-Sports. Il est validé ici automatiquement.')}
   }
-  function loadAccess(){
+  function loadPlans(){
+    return token().then(function(t){return api('/rest/v1/plans?select=code,price&order=price.asc',{tok:t})}).then(function(r){
+      var m=0,y=0;
+      (r||[]).forEach(function(p){
+        var b=document.querySelector('.plan-cta[data-plan="'+p.code+'"]'),c=b&&b.closest('.plan-card'),a=c&&c.querySelector('.plan-price-amount');
+        if(a)a.textContent=Number(p.price).toLocaleString('fr-FR');
+        if(p.code==='monthly')m=p.price;if(p.code==='yearly')y=p.price;
+      });
+      var s=document.querySelector('.plan-save');
+      if(s&&m&&y){var d=12*m-y;s.hidden=d<=0;s.textContent=d.toLocaleString('fr-FR')+' FCFA économisés'}
+    }).catch(function(){});
+  }
+  function loadAccess(){loadPlans();
     return token().then(function(t){return api('/rest/v1/rpc/my_access',{m:'POST',tok:t,b:{}})}).then(function(r){
       var x=Array.isArray(r)?r[0]:r;A=window.starkyAccess=x&&x.active?x:{active:false};paint();
     }).catch(function(){});
