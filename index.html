@@ -1634,6 +1634,53 @@
 .sub-status{border-radius:18px;padding:14px 16px;margin-bottom:14px;border:1px solid var(--border);font-size:13px;line-height:1.5;color:var(--text-muted)}
 .sub-status b{display:block;color:var(--text);font-size:14px}
 .sub-status.on{background:linear-gradient(135deg,rgba(245,184,46,.18),rgba(255,214,107,.1));border-color:rgba(245,184,46,.5)}
+
+body{--solid:#FFFFFF;--solid2:#EEEEF8}body.bg-black{--solid:#16162E;--solid2:#0B0B1E}
+/* ===== v2 : notifications opaques ===== */
+.toast{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.success{background:linear-gradient(rgba(79,255,176,.2),rgba(79,255,176,.2)),var(--solid)}
+.toast.error{background:linear-gradient(rgba(255,77,109,.2),rgba(255,77,109,.2)),var(--solid)}
+.toast.info{background:linear-gradient(rgba(0,212,255,.18),rgba(0,212,255,.18)),var(--solid)}
+.toast.warning{background:linear-gradient(rgba(255,184,48,.2),rgba(255,184,48,.2)),var(--solid)}
+/* ===== v2 : badge sceau (Paramètres uniquement) ===== */
+.account-plan-badge.seal-on{background:none!important;border:0!important;padding:0!important;border-radius:0;color:var(--text)!important;gap:8px}
+.plan-lbl{display:flex;flex-direction:column;text-align:right;line-height:1.25}.plan-lbl b{font-size:13px}.plan-lbl small{font-size:11px;color:var(--text-muted)}
+.seal{width:30px;height:30px;flex:none}.seal-y{color:#F5B82E}.seal-g{color:#1FA855}.seal-b{color:#2F7BFF}
+/* ===== v2 : code promo + paywall ===== */
+.promo{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:14px;border-radius:16px;border:1.5px dashed var(--primary);background:var(--solid)}
+.promo span{flex:1;min-width:0;font-size:12px;color:var(--text-muted)}.promo b{display:block;font-size:15px;letter-spacing:.5px;color:var(--text)}
+.promo button,.pw-btn{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;background:var(--solid2);color:var(--text);border:1px solid var(--border)}
+.pw-btn.main{background:var(--grad);color:#fff;border:0;box-shadow:0 6px 18px var(--primary-glow)}
+.paywall{position:fixed;inset:0;z-index:8000;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--solid2)}
+.paywall[hidden]{display:none}
+.pw-card{width:100%;max-width:380px;text-align:center;display:flex;flex-direction:column;gap:12px}
+.pw-ico{width:84px;height:84px;margin:0 auto 4px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 10px 30px var(--primary-glow)}
+.pw-card h2{margin:0;font-size:22px;color:var(--text)}.pw-card p{margin:0;font-size:14px;line-height:1.5;color:var(--text-muted)}
+.paywall .promo{margin:6px 0 0;text-align:left}
+/* ===== v2 : connexion / inscription ===== */
+#auth-overlay{align-items:stretch;justify-content:center;padding:0;background:var(--solid2);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ax{width:100%;max-width:460px;min-height:100%;display:flex;flex-direction:column}
+.ax-hero{padding:calc(44px + env(safe-area-inset-top,0px)) 28px 64px;background:var(--grad);color:#fff;border-radius:0 0 40px 40px}
+.ax-mark{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;letter-spacing:-1px;line-height:1}
+.ax-mark small{display:block;margin-top:8px;font:600 14px 'DM Sans',sans-serif;letter-spacing:0;opacity:.92}
+.ax-sheet{margin:-34px 16px 24px;padding:18px;background:var(--solid);border:1px solid var(--border);border-radius:26px;box-shadow:0 18px 48px rgba(0,0,0,.22)}
+.ax-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:18px;border-radius:16px;background:rgba(127,127,160,.16)}
+.ax-tabs button{border:0;border-radius:12px;padding:11px 0;font:700 14px 'DM Sans',sans-serif;color:var(--text-muted);background:none;cursor:pointer}
+.ax-tabs button.on{background:var(--primary);color:#fff;box-shadow:0 4px 14px var(--primary-glow)}
+.ax-title{margin:0 0 4px;font-size:21px;font-weight:800;color:var(--text)}.ax-sub{margin:0 0 16px;font-size:13px;line-height:1.45;color:var(--text-muted)}
+.ax-f{margin-bottom:12px}.ax-f label{display:block;margin:0 0 5px 2px;font-size:12px;font-weight:700;color:var(--text-muted)}
+.ax-in{display:flex;align-items:center;gap:8px;padding:0 6px 0 14px;border-radius:14px;border:1.5px solid var(--border);background:var(--solid2)}
+.ax-in:focus-within{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-glow)}
+.ax-in input{flex:1;min-width:0;border:0;outline:0;background:none;padding:13px 0;color:var(--text);font:600 15px 'DM Sans',sans-serif;-webkit-user-select:text;user-select:text}
+.ax-pre{font-weight:800;font-size:14px;color:var(--text);padding-right:10px;border-right:1.5px solid var(--border)}
+.ax-eye{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:none;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ax-terms{display:flex;gap:10px;align-items:flex-start;margin:6px 0 12px;font-size:12.5px;line-height:1.45;color:var(--text-muted)}
+.ax-terms input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--primary);flex:none}
+#auth-err{min-height:18px;margin:0 0 10px;font-size:12.5px;line-height:1.4;text-align:center;color:#ff6b6b}#auth-err.ok{color:var(--success)}
+.ax-go{width:100%;border:0;border-radius:16px;padding:15px;font:800 15px 'DM Sans',sans-serif;color:#fff;background:var(--grad);box-shadow:0 8px 22px var(--primary-glow);cursor:pointer}
+.ax-go.loading{opacity:.6;pointer-events:none}
+.ax-foot{margin:14px 4px 0;text-align:center;font-size:11.5px;line-height:1.5;color:var(--text-muted)}
+.ax form[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1712,19 +1759,9 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
 </div>
 
 <!-- AUTHENTIFICATION OBLIGATOIRE (overlay Google) -->
-<div id="auth-overlay">
-    <div class="auth-card">
-        <div class="auth-card-title">Bienvenue sur Starky Sports</div>
-        <div class="auth-card-sub">Un seul compte pour tous les produits Starky-AI : utilisez vos identifiants Starky-ECO.</div>
-        <input id="auth-email" type="email" placeholder="Adresse email" autocomplete="email" autocapitalize="none">
-        <input id="auth-pw" type="password" placeholder="Mot de passe" autocomplete="current-password">
-        <p id="auth-err" role="alert"></p>
-        <button id="auth-google-btn" type="button"><span id="auth-google-btn-label">Se connecter</span></button>
-        <a id="auth-create" href="#" target="_blank" rel="noopener" hidden>Créer un compte Starky-ECO</a>
-        <div class="auth-card-foot">En continuant, vous acceptez les conditions d'utilisation de Starky Sports.</div>
-    </div>
-</div>
+<div id="auth-overlay"><div class="ax"><div class="ax-hero"><div class="ax-mark">Starky AI<small>Sports · un seul compte pour tous vos services</small></div></div><div class="ax-sheet"><div class="ax-tabs" role="tablist"><button type="button" id="tab-in" class="on" role="tab">Connexion</button><button type="button" id="tab-up" role="tab">Inscription</button></div><form id="form-in" novalidate><h2 class="ax-title">Content de vous revoir</h2><p class="ax-sub">Connectez-vous avec votre compte Starky AI.</p><div class="ax-f"><label for="auth-email">Adresse email</label><div class="ax-in"><input id="auth-email" type="email" placeholder="vous@exemple.com" autocomplete="email" autocapitalize="none"></div></div><div class="ax-f"><label for="auth-pw">Mot de passe</label><div class="ax-in"><input id="auth-pw" type="password" placeholder="Votre mot de passe" autocomplete="current-password"><button type="button" class="ax-eye" data-eye="auth-pw" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div></form><form id="form-up" novalidate hidden><h2 class="ax-title">Créer un compte</h2><p class="ax-sub">Un compte Starky AI donne accès à tous nos services.</p><div class="ax-f"><label for="su-name">Nom et prénom</label><div class="ax-in"><input id="su-name" type="text" placeholder="Ex. Kouamé Aka" autocomplete="name"></div></div><div class="ax-f"><label for="su-email">Adresse email</label><div class="ax-in"><input id="su-email" type="email" placeholder="vous@exemple.com" autocomplete="email" autocapitalize="none"></div></div><div class="ax-f"><label for="su-phone">Numéro de téléphone</label><div class="ax-in"><span class="ax-pre">+225</span><input id="su-phone" type="tel" placeholder="0712345678" autocomplete="tel-national" inputmode="numeric" maxlength="10"></div></div><div class="ax-f"><label for="su-pw">Mot de passe</label><div class="ax-in"><input id="su-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="su-pw" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="ax-f"><label for="su-pw2">Confirmer le mot de passe</label><div class="ax-in"><input id="su-pw2" type="password" placeholder="Retapez le mot de passe" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="su-pw2" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><label class="ax-terms"><input type="checkbox" id="su-terms"><span>J’accepte les conditions d’utilisation de Starky Sports.</span></label></form><p id="auth-err" role="alert"></p><button id="auth-google-btn" class="ax-go" type="button"><span id="auth-google-btn-label">Se connecter</span></button><p class="ax-foot">Mot de passe oublié ? La réinitialisation sera bientôt disponible.</p></div></div></div>
 
+<div id="paywall" class="paywall" hidden role="dialog" aria-modal="true" aria-labelledby="pw-title"><div class="pw-card"><div class="pw-ico"><i class="fas fa-lock"></i></div><h2 id="pw-title"></h2><p id="pw-msg"></p><div class="promo"><span>Code promo Bet360<b>STARKYSPORTSDJ5Q</b></span><button type="button" data-copy="STARKYSPORTSDJ5Q">Copier</button></div><button type="button" class="pw-btn main" id="pw-go">Voir les abonnements</button><button type="button" class="pw-btn" id="pw-back">Plus tard</button></div></div>
 <!-- MODALS AVATAR -->
 <div class="av-viewer-modal" id="av-viewer-modal">
     <div class="av-viewer-content">
@@ -1837,7 +1874,7 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
                     <div class="page-title"><i class="fas fa-crown"></i> Abonnement</div>
                     <div class="page-subtitle">Choisissez la formule qui vous convient — accédez à toutes les analyses Premium</div>
                 </div>
-                <div class="sub-status" id="sub-status"><b>Aucun abonnement actif</b>Le paiement se fait dans Starky-ECO › Services › Starky-Sports. Il est validé ici automatiquement.</div><div class="plans-grid"><div class="plan-card"><div class="plan-period">Journalier</div><div class="plan-price"><span class="plan-price-amount">750</span><span class="plan-price-unit">FCFA / jour</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Pronostics</li><li><i class="fas fa-check"></i> Pronostics premium</li></ul><button type="button" class="plan-cta btn" data-plan="daily">S’abonner dans Starky-ECO</button></div><div class="plan-card"><div class="plan-period">Hebdomadaire</div><div class="plan-price"><span class="plan-price-amount">2 000</span><span class="plan-price-unit">FCFA / semaine</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan journalier</li><li><i class="fas fa-check"></i> SureBet</li></ul><button type="button" class="plan-cta btn" data-plan="weekly">S’abonner dans Starky-ECO</button></div><div class="plan-card featured"><div class="plan-badge">Populaire</div><div class="plan-period">Mensuel</div><div class="plan-price"><span class="plan-price-amount">6 000</span><span class="plan-price-unit">FCFA / mois</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan hebdomadaire</li><li><i class="fas fa-check"></i> Combinés premium</li></ul><button type="button" class="plan-cta btn primary" data-plan="monthly">S’abonner dans Starky-ECO</button></div><div class="plan-card"><div class="plan-period">Annuel</div><div class="plan-price"><span class="plan-price-amount">50 000</span><span class="plan-price-unit">FCFA / an</span></div><div class="plan-save">22 000 FCFA économisés</div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan mensuel</li><li><i class="fas fa-check"></i> Le meilleur prix</li></ul><button type="button" class="plan-cta btn" data-plan="yearly">S’abonner dans Starky-ECO</button></div></div>
+                <div class="sub-status" id="sub-status"><b>Aucun abonnement actif</b>Le paiement se fait dans Starky-ECO › Services › Starky-Sports. Il est validé ici automatiquement.</div><div class="promo"><span>Code promo Bet360<b>STARKYSPORTSDJ5Q</b></span><button type="button" data-copy="STARKYSPORTSDJ5Q">Copier</button></div><div class="plans-grid"><div class="plan-card"><div class="plan-period">Journalier</div><div class="plan-price"><span class="plan-price-amount">750</span><span class="plan-price-unit">FCFA / jour</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Pronostics</li><li><i class="fas fa-check"></i> Pronostics premium</li></ul><button type="button" class="plan-cta btn" data-plan="daily">S’abonner dans Starky-ECO</button></div><div class="plan-card"><div class="plan-period">Hebdomadaire</div><div class="plan-price"><span class="plan-price-amount">2 000</span><span class="plan-price-unit">FCFA / semaine</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan journalier</li><li><i class="fas fa-check"></i> SureBet</li></ul><button type="button" class="plan-cta btn" data-plan="weekly">S’abonner dans Starky-ECO</button></div><div class="plan-card featured"><div class="plan-badge">Populaire</div><div class="plan-period">Mensuel</div><div class="plan-price"><span class="plan-price-amount">6 000</span><span class="plan-price-unit">FCFA / mois</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan hebdomadaire</li><li><i class="fas fa-check"></i> Combinés premium</li></ul><button type="button" class="plan-cta btn primary" data-plan="monthly">S’abonner dans Starky-ECO</button></div><div class="plan-card"><div class="plan-period">Annuel</div><div class="plan-price"><span class="plan-price-amount">50 000</span><span class="plan-price-unit">FCFA / an</span></div><div class="plan-save">22 000 FCFA économisés</div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan mensuel</li><li><i class="fas fa-check"></i> Le meilleur prix</li></ul><button type="button" class="plan-cta btn" data-plan="yearly">S’abonner dans Starky-ECO</button></div></div>
             </div>
         </div>
     </div>
@@ -4453,23 +4490,27 @@ refresh();
 })();
 </script>
 
-<!-- ══ AUTHENTIFICATION STARKY-ECO (Supabase) + ABONNEMENT ══ -->
+<!-- ══ AUTHENTIFICATION STARKY AI (Supabase) + ABONNEMENT ══ -->
 <script>
 (function(){
-  /* ECO_URL : adresse publique de Starky-ECO (lien de paiement et de création de compte) */
+  /* ECO_URL : adresse publique de Starky-ECO (paiement des abonnements) */
   var C=window.STARKY_CFG={URL:'https://gjedxnrekexcraulupkw.supabase.co',KEY:'sb_publishable_yzKdWhyu-XkR6HKCdVKf8A_11gwGoSj',ECO_URL:''};
-  var SK='starky_session',sess=null,A=window.starkyAccess={active:false},t0=Date.now();
+  var SK='starky_session',sess=null,A=window.starkyAccess={active:false},gen=0,t0=Date.now(),pend='';
   var MIN=(window.getActiveTheme&&getActiveTheme().id!=='defaut')?4800:3300;
   var PN={daily:'Journalier',weekly:'Hebdomadaire',monthly:'Mensuel',yearly:'Annuel'};
+  var ER={invalid_credentials:'Email ou mot de passe incorrect.',email_not_confirmed:'Confirmez d’abord votre email (lien reçu par mail).',user_already_exists:'Un compte existe déjà avec cet email.',weak_password:'Mot de passe trop faible.',over_email_send_rate_limit:'Trop de tentatives, réessayez dans quelques minutes.'};
   var $=function(i){return document.getElementById(i)};
   try{sess=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
   function save(v){sess=v;try{v?localStorage.setItem(SK,JSON.stringify(v)):localStorage.removeItem(SK)}catch(e){}}
   function toS(d){return{access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)}}
+  (function(){var x=location.hash.slice(1);if(!/access_token=|error=/.test(x))return;var p=new URLSearchParams(x);history.replaceState(null,'',location.pathname+location.search);
+    if(p.get('error'))pend='Lien invalide ou expiré. Connectez-vous ou recréez votre compte.';
+    else save({access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_at:Math.floor(Date.now()/1000)+(+p.get('expires_in')||3600)})})();
   function api(p,o){
     o=o||{};var h={'Content-Type':'application/json',apikey:C.KEY};if(o.tok)h.Authorization='Bearer '+o.tok;
     return fetch(C.URL+p,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined}).then(function(r){
       return r.json().catch(function(){return{}}).then(function(j){
-        if(!r.ok){var m=j.error_code==='invalid_credentials'?'Email ou mot de passe incorrect.':j.error_code==='email_not_confirmed'?'Confirmez d’abord votre email.':(j.msg||j.message||j.error||'Erreur, réessayez.');var e=new Error(m);e.status=r.status;throw e}
+        if(!r.ok){var e=new Error(ER[j.error_code]||j.msg||j.message||j.error||'Erreur, réessayez.');e.status=r.status;throw e}
         return j;
       });
     });
@@ -4482,18 +4523,27 @@ refresh();
   }
   function fdt(v){return new Date(v).toLocaleString('fr-FR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
   function left(){var ms=new Date(A.ends_at)-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return(d?d+' j ':'')+h+' h '+m+' min'}
-  function adm(){return !!A.active&&A.plan==='admin'}function on(){return adm()||(!!A.active&&new Date(A.ends_at)>new Date())}
+  function adm(){return !!A.active&&A.plan==='admin'}
+  function on(){return adm()||(!!A.active&&!!A.ends_at&&new Date(A.ends_at)>new Date())}
+  var SEAL='<svg class="seal seal-%c" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.78 4.78 4 4 0 0 1-6.74 0 4 4 0 0 1-4.78-4.78 4 4 0 0 1 0-6.75z"/><path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  /* badge premium + temps restant */
+  /* badge (Paramètres uniquement) : jaune = journalier/hebdo, vert = mensuel/annuel, bleu = admin */
   function paint(){
-    var ok=on(),pb=$('account-plan-badge'),ss=$('sub-status'),hb=$('prem-badge');
-    if(!hb){var ht=$('header-title');if(ht&&ht.parentNode){hb=document.createElement('span');hb.id='prem-badge';hb.className='prem-badge';hb.innerHTML='<i class="fas fa-crown"></i> Premium';ht.parentNode.insertBefore(hb,ht.nextSibling)}}
-    if(hb)hb.hidden=!ok;
-    if(pb){pb.classList.toggle('premium',ok);pb.innerHTML=ok?'<i class="fas fa-crown"></i> ':'<i class="fas fa-check-circle"></i> ';pb.append(ok?(adm()?'Administrateur · accès illimité':'Premium '+(PN[A.plan]||A.plan)+' · expire le '+fdt(A.ends_at)):'Plan gratuit actif')}
-    if(ss){ss.classList.toggle('on',ok);ss.textContent='';var b=document.createElement('b');
-      b.textContent=ok?(adm()?'Administrateur · accès illimité':'Premium '+(PN[A.plan]||A.plan)+' · reste '+left()):'Aucun abonnement actif';
-      ss.append(b,ok?(adm()?'Aucun abonnement nécessaire.':'Expire le '+fdt(A.ends_at)+'. Pour prolonger ou changer de formule, rendez-vous dans Starky-ECO › Services.'):'Le paiement se fait dans Starky-ECO › Services › Starky-Sports. Il est validé ici automatiquement.')}
+    var ok=on(),pb=$('account-plan-badge'),ss=$('sub-status');
+    if(pb){
+      pb.className='account-plan-badge'+(ok?' seal-on':'');pb.textContent='';
+      if(ok){
+        pb.innerHTML=SEAL.replace('%c',adm()?'b':(A.plan==='daily'||A.plan==='weekly')?'y':'g');
+        var s=document.createElement('span'),b=document.createElement('b'),m=document.createElement('small');
+        s.className='plan-lbl';b.textContent=adm()?'Administrateur':'Premium '+(PN[A.plan]||A.plan);m.textContent=adm()?'Accès illimité':'Expire le '+fdt(A.ends_at);
+        s.append(b,m);pb.append(s);
+      }else{pb.innerHTML='<i class="fas fa-check-circle"></i> ';pb.append('Plan gratuit actif')}
+    }
+    if(ss){ss.classList.toggle('on',ok);ss.textContent='';var b2=document.createElement('b');
+      b2.textContent=ok?(adm()?'Administrateur · accès illimité':'Premium '+(PN[A.plan]||A.plan)+' · reste '+left()):'Aucun abonnement actif';
+      ss.append(b2,ok?(adm()?'Aucun abonnement nécessaire.':'Expire le '+fdt(A.ends_at)+'. Pour prolonger ou changer de formule, rendez-vous dans Starky-ECO › Services.'):'Le paiement se fait dans Starky-ECO › Services › Starky-Sports. Il est validé ici automatiquement.')}
   }
+  function reset(){gen++;A=window.starkyAccess={active:false};paint()}
   function loadPlans(){
     return token().then(function(t){return api('/rest/v1/plans?select=code,price&order=price.asc',{tok:t})}).then(function(r){
       var m=0,y=0;
@@ -4506,49 +4556,95 @@ refresh();
       if(s&&m&&y){var d=12*m-y;s.hidden=d<=0;s.textContent=d.toLocaleString('fr-FR')+' FCFA économisés'}
     }).catch(function(){});
   }
-  function loadAccess(){loadPlans();
+  function loadAccess(){
+    var g=gen;loadPlans();
     return token().then(function(t){return api('/rest/v1/rpc/my_access',{m:'POST',tok:t,b:{}})}).then(function(r){
+      if(g!==gen)return;
       var x=Array.isArray(r)?r[0]:r;A=window.starkyAccess=x&&x.active?x:{active:false};paint();
     }).catch(function(){});
   }
+
+  /* accès payant : page d'information + redirection vers Abonnement */
   window.starkyGate=function(id){
     var need=id==='icegame'?'surebets':id==='pros'?'combines':null;
     if(!need||(on()&&A[need]))return true;
-    if(window.showToast)showToast(need==='surebets'?'SureBet : formule Hebdomadaire ou supérieure.':'Pro : formule Mensuel ou supérieure.','info',3500);
-    setTimeout(function(){showSection('subscription')},0);return false;
+    $('pw-title').textContent=need==='surebets'?'SureBet est réservé aux abonnés':'Pro est réservé aux abonnés';
+    $('pw-msg').textContent=need==='surebets'?'Passez à la formule Hebdomadaire ou supérieure pour accéder aux SureBet.':'Passez à la formule Mensuel ou supérieure pour accéder aux combinés premium.';
+    $('paywall').hidden=false;return false;
   };
   window.starkyCan=function(f){return on()&&!!A[f]};
+  $('pw-back').addEventListener('click',function(){$('paywall').hidden=true});
+  $('pw-go').addEventListener('click',function(){$('paywall').hidden=true;showSection('subscription')});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;var v=b.getAttribute('data-copy');
+    function ok(){if(window.showToast)showToast('Code promo copié','success',2000)}
+    try{navigator.clipboard.writeText(v).then(ok,function(){})}catch(x){}
+  });
 
   /* session */
+  var err=$('auth-err'),btn=$('auth-google-btn'),mode='in';
+  function msg(t,good){err.textContent=t||'';err.className=good?'ok':''}
   function show(email){
+    reset();
     document.body.classList.remove('auth-locked');
     var d=$('account-email-display'),a=$('account-avatar');
     if(d)d.textContent=email||'Gérez votre compte Starky Sports';
     if(a)a.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#7B6EF6"/><text x="32" y="42" font-size="30" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#fff">'+((email||'S').charAt(0).toUpperCase())+'</text></svg>');
-    paint();loadAccess();
+    loadAccess();
   }
-  function lock(){document.body.classList.add('auth-locked');A=window.starkyAccess={active:false};paint()}
-  var btn=$('auth-google-btn'),err=$('auth-err');
+  function lock(){
+    reset();document.body.classList.add('auth-locked');$('paywall').hidden=true;
+    var d=$('account-email-display'),a=$('account-avatar');if(d)d.textContent='Gérez votre compte Starky Sports';if(a)a.src='';
+  }
+  function tab(m){
+    mode=m;$('tab-in').classList.toggle('on',m==='in');$('tab-up').classList.toggle('on',m==='up');
+    $('form-in').hidden=m!=='in';$('form-up').hidden=m!=='up';
+    $('auth-google-btn-label').textContent=m==='in'?'Se connecter':'Créer mon compte';msg('');
+  }
+  $('tab-in').addEventListener('click',function(){tab('in')});
+  $('tab-up').addEventListener('click',function(){tab('up')});
+  document.querySelectorAll('[data-eye]').forEach(function(b){
+    b.addEventListener('click',function(){var i=$(b.dataset.eye),s=i.type==='text';i.type=s?'password':'text';b.setAttribute('aria-pressed',String(!s));b.style.color=s?'':'var(--primary)'});
+  });
+  $('su-phone').addEventListener('input',function(){var d=this.value.replace(/\D/g,'');if(d.length>10&&d.indexOf('225')===0)d=d.slice(3);this.value=d.slice(0,10)});
+  var RE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  function done(fn){return function(){btn.classList.remove('loading')}}
   function login(){
     var em=$('auth-email').value.trim().toLowerCase(),pw=$('auth-pw').value;
-    if(!em||pw.length<8){err.textContent='Entrez votre email et votre mot de passe (8 caractères minimum).';return}
-    err.textContent='';btn.classList.add('loading');
+    if(!RE.test(em))return msg('Entrez une adresse email valide.');
+    if(pw.length<8)return msg('Mot de passe : 8 caractères minimum.');
+    msg('');btn.classList.add('loading');
     api('/auth/v1/token?grant_type=password',{m:'POST',b:{email:em,password:pw}})
-      .then(function(d){save(toS(d));$('auth-pw').value='';show(em)})
-      .catch(function(e){err.textContent=e.message}).then(function(){btn.classList.remove('loading')});
+      .then(function(d){reset();save(toS(d));$('auth-pw').value='';show(em)})
+      .catch(function(e){msg(e.message)}).then(done());
   }
-  btn.addEventListener('click',login);
-  $('auth-pw').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
-  var cr=$('auth-create');if(cr&&C.ECO_URL){cr.href=C.ECO_URL;cr.hidden=false}
+  function signup(){
+    var n=$('su-name').value.trim(),em=$('su-email').value.trim().toLowerCase(),ph=$('su-phone').value,pw=$('su-pw').value;
+    if(n.length<3)return msg('Entrez votre nom et prénom.');
+    if(!RE.test(em))return msg('Entrez une adresse email valide.');
+    if(!/^\d{10}$/.test(ph))return msg('Le numéro doit contenir exactement 10 chiffres.');
+    if(pw.length<8)return msg('Mot de passe : 8 caractères minimum.');
+    if(pw!==$('su-pw2').value)return msg('Les mots de passe ne correspondent pas.');
+    if(!$('su-terms').checked)return msg('Acceptez les conditions d’utilisation.');
+    msg('');btn.classList.add('loading');
+    api('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',b:{email:em,password:pw,data:{full_name:n,phone:ph}}})
+      .then(function(d){
+        if(d.access_token){reset();save(toS(d));show(em);return}
+        tab('in');$('auth-email').value=em;msg('Compte créé. Confirmez votre email, puis connectez-vous.',true);
+      })
+      .catch(function(e){msg(e.message)}).then(done());
+  }
+  btn.addEventListener('click',function(){mode==='in'?login():signup()});
+  ['auth-email','auth-pw'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')login()})});
   window.starkyAuth={signOut:function(){
     var t=sess&&sess.access_token;if(t)api('/auth/v1/logout',{m:'POST',tok:t}).catch(function(){});
     save(null);lock();return Promise.resolve();
   }};
   (sess?token().then(function(t){return api('/auth/v1/user',{tok:t})}):Promise.resolve(null)).catch(function(){return null}).then(function(u){
-    setTimeout(function(){document.body.classList.remove('auth-checking');if(u)show(u.email);else lock()},Math.max(0,MIN-(Date.now()-t0)));
+    setTimeout(function(){document.body.classList.remove('auth-checking');if(u)show(u.email);else{lock();if(pend)msg(pend)}},Math.max(0,MIN-(Date.now()-t0)));
   });
   setInterval(paint,60000);setInterval(function(){if(sess&&!document.hidden)loadAccess()},300000);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden&&sess)loadAccess()});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&sess&&!document.body.classList.contains('auth-locked'))loadAccess()});
 })();
 </script>
 </body>
