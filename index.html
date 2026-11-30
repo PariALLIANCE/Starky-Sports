@@ -1625,7 +1625,16 @@
         /* ── Logos bookmakers (SureBet) ── */
         .sb-bk-img{display:block;height:18px;width:auto;border-radius:5px}
         .sb-modal-issue .sb-bk-img{height:22px;margin:0 auto}
-    </style>
+    .auth-card input{width:100%;margin:0 0 10px;padding:13px 14px;border-radius:14px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:15px;-webkit-user-select:text;user-select:text;outline:0}
+.auth-card input:focus{border-color:var(--primary)}
+#auth-err{min-height:18px;margin:0 0 8px;font-size:12.5px;color:#ff6b6b;text-align:center}
+#auth-create{display:block;margin-top:12px;text-align:center;font-size:13px;font-weight:700;color:var(--primary);text-decoration:none}
+.prem-badge{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:800;background:linear-gradient(135deg,#F5B82E,#FFD66B);color:#5A3A00;vertical-align:middle}
+.account-plan-badge.premium{background:linear-gradient(135deg,#F5B82E,#FFD66B);color:#5A3A00;border-color:transparent}
+.sub-status{border-radius:18px;padding:14px 16px;margin-bottom:14px;border:1px solid var(--border);font-size:13px;line-height:1.5;color:var(--text-muted)}
+.sub-status b{display:block;color:var(--text);font-size:14px}
+.sub-status.on{background:linear-gradient(135deg,rgba(245,184,46,.18),rgba(255,214,107,.1));border-color:rgba(245,184,46,.5)}
+</style>
 </head>
 <body>
 <script>try{
@@ -1706,11 +1715,12 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
 <div id="auth-overlay">
     <div class="auth-card">
         <div class="auth-card-title">Bienvenue sur Starky Sports</div>
-        <div class="auth-card-sub">Connectez-vous pour accéder à vos pronostics et analyses.</div>
-        <button id="auth-google-btn" type="button">
-            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
-            <span id="auth-google-btn-label">Continuer avec Google</span>
-        </button>
+        <div class="auth-card-sub">Un seul compte pour tous les produits Starky-AI : utilisez vos identifiants Starky-ECO.</div>
+        <input id="auth-email" type="email" placeholder="Adresse email" autocomplete="email" autocapitalize="none">
+        <input id="auth-pw" type="password" placeholder="Mot de passe" autocomplete="current-password">
+        <p id="auth-err" role="alert"></p>
+        <button id="auth-google-btn" type="button"><span id="auth-google-btn-label">Se connecter</span></button>
+        <a id="auth-create" href="#" target="_blank" rel="noopener" hidden>Créer un compte Starky-ECO</a>
         <div class="auth-card-foot">En continuant, vous acceptez les conditions d'utilisation de Starky Sports.</div>
     </div>
 </div>
@@ -1827,49 +1837,7 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
                     <div class="page-title"><i class="fas fa-crown"></i> Abonnement</div>
                     <div class="page-subtitle">Choisissez la formule qui vous convient — accédez à toutes les analyses Premium</div>
                 </div>
-                <div class="plans-grid">
-                    <div class="plan-card">
-                        <div class="plan-period">Journalier</div>
-                        <div class="plan-price"><span class="plan-price-amount">500</span><span class="plan-price-unit">FCFA / jour</span></div>
-                        <ul class="plan-features">
-                            <li><i class="fas fa-check"></i> Pronostics Premium du jour</li>
-                            <li><i class="fas fa-check"></i> Analyses détaillées</li>
-                        </ul>
-                        <button type="button" class="plan-cta btn" data-plan="daily">Choisir</button>
-                    </div>
-                    <div class="plan-card">
-                        <div class="plan-period">Hebdomadaire</div>
-                        <div class="plan-price"><span class="plan-price-amount">2 500</span><span class="plan-price-unit">FCFA / semaine</span></div>
-                        <ul class="plan-features">
-                            <li><i class="fas fa-check"></i> Tout le plan journalier</li>
-                            <li><i class="fas fa-check"></i> SureBet illimités</li>
-                            <li><i class="fas fa-check"></i> Historique 7 jours</li>
-                        </ul>
-                        <button type="button" class="plan-cta btn" data-plan="weekly">Choisir</button>
-                    </div>
-                    <div class="plan-card featured">
-                        <div class="plan-badge">Populaire</div>
-                        <div class="plan-period">Mensuel</div>
-                        <div class="plan-price"><span class="plan-price-amount">7 500</span><span class="plan-price-unit">FCFA / mois</span></div>
-                        <ul class="plan-features">
-                            <li><i class="fas fa-check"></i> Tout le plan hebdomadaire</li>
-                            <li><i class="fas fa-check"></i> Statistiques avancées 34+ championnats</li>
-                            <li><i class="fas fa-check"></i> Support prioritaire</li>
-                        </ul>
-                        <button type="button" class="plan-cta btn primary" data-plan="monthly">Choisir</button>
-                    </div>
-                    <div class="plan-card">
-                        <div class="plan-period">Annuel</div>
-                        <div class="plan-price"><span class="plan-price-amount">60 000</span><span class="plan-price-unit">FCFA / an</span></div>
-                        <div class="plan-save">2 mois offerts</div>
-                        <ul class="plan-features">
-                            <li><i class="fas fa-check"></i> Tout le plan mensuel</li>
-                            <li><i class="fas fa-check"></i> Historique illimité</li>
-                            <li><i class="fas fa-check"></i> Accès anticipé aux nouveautés</li>
-                        </ul>
-                        <button type="button" class="plan-cta btn" data-plan="yearly">Choisir</button>
-                    </div>
-                </div>
+                <div class="sub-status" id="sub-status"><b>Aucun abonnement actif</b>Le paiement se fait dans Starky-ECO › Services › Starky-Sports. Il est validé ici automatiquement.</div><div class="plans-grid"><div class="plan-card"><div class="plan-period">Journalier</div><div class="plan-price"><span class="plan-price-amount">750</span><span class="plan-price-unit">FCFA / jour</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Pronostics</li><li><i class="fas fa-check"></i> Pronostics premium</li></ul><button type="button" class="plan-cta btn" data-plan="daily">S’abonner dans Starky-ECO</button></div><div class="plan-card"><div class="plan-period">Hebdomadaire</div><div class="plan-price"><span class="plan-price-amount">2 000</span><span class="plan-price-unit">FCFA / semaine</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan journalier</li><li><i class="fas fa-check"></i> SureBet</li></ul><button type="button" class="plan-cta btn" data-plan="weekly">S’abonner dans Starky-ECO</button></div><div class="plan-card featured"><div class="plan-badge">Populaire</div><div class="plan-period">Mensuel</div><div class="plan-price"><span class="plan-price-amount">6 000</span><span class="plan-price-unit">FCFA / mois</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan hebdomadaire</li><li><i class="fas fa-check"></i> Combinés premium</li></ul><button type="button" class="plan-cta btn primary" data-plan="monthly">S’abonner dans Starky-ECO</button></div><div class="plan-card"><div class="plan-period">Annuel</div><div class="plan-price"><span class="plan-price-amount">50 000</span><span class="plan-price-unit">FCFA / an</span></div><div class="plan-save">22 000 FCFA économisés</div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan mensuel</li><li><i class="fas fa-check"></i> Le meilleur prix</li></ul><button type="button" class="plan-cta btn" data-plan="yearly">S’abonner dans Starky-ECO</button></div></div>
             </div>
         </div>
     </div>
@@ -3384,6 +3352,7 @@ function renderInfos(data) {
 let previousMainSection = 'forecasts';
 
 function showSection(id) {
+    if (window.starkyGate && !window.starkyGate(id)) return;
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     closeSearchBar();
@@ -3522,7 +3491,7 @@ function setupListeners() {
     document.getElementById('menu-install-share').addEventListener('click', handleInstallShare);
     document.getElementById('menu-abonnement').addEventListener('click', () => showSection('subscription'));
     document.querySelectorAll('.plan-cta').forEach(btn => {
-        btn.addEventListener('click', () => showToast('Paiement bientôt disponible !', 'info'));
+        btn.addEventListener('click', () => { const u = (window.STARKY_CFG||{}).ECO_URL; showToast('Payez dans Starky-ECO › Services › Starky-Sports.', 'info', 4500); if (u) window.open(u, '_blank'); });
     });
     document.getElementById('menu-secrets').addEventListener('click', () => showSection('secrets'));
     document.getElementById('menu-history').addEventListener('click', () => showSection('history'));
@@ -4484,207 +4453,91 @@ refresh();
 })();
 </script>
 
-<!-- ══ AUTHENTIFICATION FIREBASE / GOOGLE — obligatoire avant accès ══ -->
-<script type="module">
-
-    // ==========================================
-    // IMPORTS FIREBASE
-    // ==========================================
-
-    import {
-        initializeApp
-    } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-
-    import {
-        getAuth,
-        GoogleAuthProvider,
-        signInWithPopup,
-        onAuthStateChanged,
-        signOut
-    } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
-
-
-    // ==========================================
-    // CONFIGURATION FIREBASE
-    // ==========================================
-
-    const firebaseConfig = {
-
-        apiKey: "AIzaSyDBHk48OQPJwhQHIx4HB1CRXFPz_7RniTo",
-
-        authDomain: "starky-9a047.firebaseapp.com",
-
-        projectId: "starky-9a047",
-
-        storageBucket: "starky-9a047.firebasestorage.app",
-
-        messagingSenderId: "262815518493",
-
-        appId: "1:262815518493:web:ddd7356384e699fd1c5bf4",
-
-        measurementId: "G-91Q0VZS76P"
-    };
-
-
-    // ==========================================
-    // INITIALISATION FIREBASE
-    // ==========================================
-
-    const app = initializeApp(firebaseConfig);
-
-    const auth = getAuth(app);
-
-    const provider = new GoogleAuthProvider();
-
-    // Durée totale de l'animation lettre par lettre du splash (dernier
-    // délai + durée d'une lettre), avec une petite marge : on ne masque
-    // jamais l'écran de chargement avant qu'elle ne soit terminée, même
-    // si Firebase répond plus vite.
-    const AUTH_SPLASH_MIN_MS = (window.getActiveTheme && getActiveTheme().id !== 'defaut') ? 4800 : 3300;
-    const authSplashStartedAt = Date.now();
-
-
-    // ==========================================
-    // ELEMENTS HTML
-    // ==========================================
-
-    const loginBtn = document.getElementById("auth-google-btn");
-
-    const accountDisplay = document.getElementById("account-email-display");
-    const accountAvatar  = document.getElementById("account-avatar");
-
-
-    // ==========================================
-    // CONNEXION GOOGLE
-    // ==========================================
-
-    loginBtn.addEventListener("click", async () => {
-
-        try {
-
-            const result = await signInWithPopup(
-                auth,
-                provider
-            );
-
-            const user = result.user;
-
-            console.log(
-                "Utilisateur connecté :",
-                user
-            );
-
-            afficherUtilisateur(user);
-
-        }
-
-        catch (error) {
-
-            console.error(
-                "Erreur de connexion Google :",
-                error
-            );
-
-            alert(
-                "Impossible de se connecter avec Google."
-            );
-
-        }
-
+<!-- ══ AUTHENTIFICATION STARKY-ECO (Supabase) + ABONNEMENT ══ -->
+<script>
+(function(){
+  /* ECO_URL : adresse publique de Starky-ECO (lien de paiement et de création de compte) */
+  var C=window.STARKY_CFG={URL:'https://gjedxnrekexcraulupkw.supabase.co',KEY:'sb_publishable_yzKdWhyu-XkR6HKCdVKf8A_11gwGoSj',ECO_URL:''};
+  var SK='starky_session',sess=null,A=window.starkyAccess={active:false},t0=Date.now();
+  var MIN=(window.getActiveTheme&&getActiveTheme().id!=='defaut')?4800:3300;
+  var PN={daily:'Journalier',weekly:'Hebdomadaire',monthly:'Mensuel',yearly:'Annuel'};
+  var $=function(i){return document.getElementById(i)};
+  try{sess=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+  function save(v){sess=v;try{v?localStorage.setItem(SK,JSON.stringify(v)):localStorage.removeItem(SK)}catch(e){}}
+  function toS(d){return{access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)}}
+  function api(p,o){
+    o=o||{};var h={'Content-Type':'application/json',apikey:C.KEY};if(o.tok)h.Authorization='Bearer '+o.tok;
+    return fetch(C.URL+p,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined}).then(function(r){
+      return r.json().catch(function(){return{}}).then(function(j){
+        if(!r.ok){var m=j.error_code==='invalid_credentials'?'Email ou mot de passe incorrect.':j.error_code==='email_not_confirmed'?'Confirmez d’abord votre email.':(j.msg||j.message||j.error||'Erreur, réessayez.');var e=new Error(m);e.status=r.status;throw e}
+        return j;
+      });
     });
+  }
+  function token(){
+    if(!sess)return Promise.reject(new Error('Session expirée.'));
+    if(sess.expires_at-60>Date.now()/1000)return Promise.resolve(sess.access_token);
+    return api('/auth/v1/token?grant_type=refresh_token',{m:'POST',b:{refresh_token:sess.refresh_token}})
+      .then(function(d){save(toS(d));return sess.access_token}).catch(function(e){if(e.status)save(null);throw e});
+  }
+  function fdt(v){return new Date(v).toLocaleString('fr-FR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+  function left(){var ms=new Date(A.ends_at)-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return(d?d+' j ':'')+h+' h '+m+' min'}
+  function on(){return !!A.active&&new Date(A.ends_at)>new Date()}
 
+  /* badge premium + temps restant */
+  function paint(){
+    var ok=on(),pb=$('account-plan-badge'),ss=$('sub-status'),hb=$('prem-badge');
+    if(!hb){var ht=$('header-title');if(ht&&ht.parentNode){hb=document.createElement('span');hb.id='prem-badge';hb.className='prem-badge';hb.innerHTML='<i class="fas fa-crown"></i> Premium';ht.parentNode.insertBefore(hb,ht.nextSibling)}}
+    if(hb)hb.hidden=!ok;
+    if(pb){pb.classList.toggle('premium',ok);pb.innerHTML=ok?'<i class="fas fa-crown"></i> ':'<i class="fas fa-check-circle"></i> ';pb.append(ok?'Premium '+(PN[A.plan]||A.plan)+' · expire le '+fdt(A.ends_at):'Plan gratuit actif')}
+    if(ss){ss.classList.toggle('on',ok);ss.textContent='';var b=document.createElement('b');
+      b.textContent=ok?'Premium '+(PN[A.plan]||A.plan)+' · reste '+left():'Aucun abonnement actif';
+      ss.append(b,ok?'Expire le '+fdt(A.ends_at)+'. Pour prolonger ou changer de formule, rendez-vous dans Starky-ECO › Services.':'Le paiement se fait dans Starky-ECO › Services › Starky-Sports. Il est validé ici automatiquement.')}
+  }
+  function loadAccess(){
+    return token().then(function(t){return api('/rest/v1/rpc/my_access',{m:'POST',tok:t,b:{}})}).then(function(r){
+      var x=Array.isArray(r)?r[0]:r;A=window.starkyAccess=x&&x.active?x:{active:false};paint();
+    }).catch(function(){});
+  }
+  window.starkyGate=function(id){
+    var need=id==='icegame'?'surebets':id==='pros'?'combines':null;
+    if(!need||(on()&&A[need]))return true;
+    if(window.showToast)showToast(need==='surebets'?'SureBet : formule Hebdomadaire ou supérieure.':'Pro : formule Mensuel ou supérieure.','info',3500);
+    setTimeout(function(){showSection('subscription')},0);return false;
+  };
+  window.starkyCan=function(f){return on()&&!!A[f]};
 
-    // ==========================================
-    // AFFICHER UTILISATEUR
-    // ==========================================
-
-    function afficherUtilisateur(user) {
-
-        document.body.classList.remove("auth-locked");
-
-        if (accountDisplay) {
-            accountDisplay.textContent = user.email || "Gérez votre compte Starky Sports";
-        }
-
-        if (accountAvatar) {
-            accountAvatar.src = user.photoURL || "";
-        }
-
-    }
-
-
-    // ==========================================
-    // DECONNEXION
-    // ==========================================
-
-    window.starkyAuth = {
-        signOut: async () => {
-
-            try {
-
-                await signOut(auth);
-
-                console.log(
-                    "Utilisateur déconnecté"
-                );
-
-            }
-
-            catch (error) {
-
-                console.error(
-                    "Erreur de déconnexion :",
-                    error
-                );
-
-            }
-
-        }
-    };
-
-
-    // ==========================================
-    // SURVEILLER L'ETAT DE CONNEXION
-    // ==========================================
-
-    onAuthStateChanged(auth, (user) => {
-
-        const elapsed  = Date.now() - authSplashStartedAt;
-        const remaining = Math.max(0, AUTH_SPLASH_MIN_MS - elapsed);
-
-        setTimeout(() => {
-
-            // La vérification est terminée ET l'animation a fini de se
-            // jouer : on masque l'écran de chargement et on affiche soit
-            // l'app, soit la carte de connexion.
-            document.body.classList.remove("auth-checking");
-
-            if (user) {
-
-                // Utilisateur connecté
-                afficherUtilisateur(user);
-
-                console.log(
-                    "Session Firebase active :",
-                    user.uid
-                );
-
-            }
-
-            else {
-
-                // Aucun utilisateur connecté
-                document.body.classList.add("auth-locked");
-
-                if (accountDisplay) accountDisplay.textContent = "Gérez votre compte Starky Sports";
-                if (accountAvatar) accountAvatar.src = "";
-
-            }
-
-        }, remaining);
-
-    });
-
+  /* session */
+  function show(email){
+    document.body.classList.remove('auth-locked');
+    var d=$('account-email-display'),a=$('account-avatar');
+    if(d)d.textContent=email||'Gérez votre compte Starky Sports';
+    if(a)a.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#7B6EF6"/><text x="32" y="42" font-size="30" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#fff">'+((email||'S').charAt(0).toUpperCase())+'</text></svg>');
+    paint();loadAccess();
+  }
+  function lock(){document.body.classList.add('auth-locked');A=window.starkyAccess={active:false};paint()}
+  var btn=$('auth-google-btn'),err=$('auth-err');
+  function login(){
+    var em=$('auth-email').value.trim().toLowerCase(),pw=$('auth-pw').value;
+    if(!em||pw.length<8){err.textContent='Entrez votre email et votre mot de passe (8 caractères minimum).';return}
+    err.textContent='';btn.classList.add('loading');
+    api('/auth/v1/token?grant_type=password',{m:'POST',b:{email:em,password:pw}})
+      .then(function(d){save(toS(d));$('auth-pw').value='';show(em)})
+      .catch(function(e){err.textContent=e.message}).then(function(){btn.classList.remove('loading')});
+  }
+  btn.addEventListener('click',login);
+  $('auth-pw').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+  var cr=$('auth-create');if(cr&&C.ECO_URL){cr.href=C.ECO_URL;cr.hidden=false}
+  window.starkyAuth={signOut:function(){
+    var t=sess&&sess.access_token;if(t)api('/auth/v1/logout',{m:'POST',tok:t}).catch(function(){});
+    save(null);lock();return Promise.resolve();
+  }};
+  (sess?token().then(function(t){return api('/auth/v1/user',{tok:t})}):Promise.resolve(null)).catch(function(){return null}).then(function(u){
+    setTimeout(function(){document.body.classList.remove('auth-checking');if(u)show(u.email);else lock()},Math.max(0,MIN-(Date.now()-t0)));
+  });
+  setInterval(paint,60000);setInterval(function(){if(sess&&!document.hidden)loadAccess()},300000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&sess)loadAccess()});
+})();
 </script>
 </body>
 </html>
