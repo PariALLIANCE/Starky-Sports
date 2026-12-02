@@ -1681,6 +1681,20 @@ body{--solid:#FFFFFF;--solid2:#EEEEF8}body.bg-black{--solid:#16162E;--solid2:#0B
 .ax-go.loading{opacity:.6;pointer-events:none}
 .ax-foot{margin:14px 4px 0;text-align:center;font-size:11.5px;line-height:1.5;color:var(--text-muted)}
 .ax form[hidden]{display:none}
+.ev-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ev-card{display:flex;gap:12px;padding:14px;border-radius:18px;background:var(--solid);border:1px solid var(--border)}
+.ev-card.gift{border-color:var(--primary);background:linear-gradient(rgba(123,110,246,.14),rgba(123,110,246,.14)),var(--solid)}
+.ev-ic{width:42px;height:42px;flex:none;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center}
+.ev-t{flex:1;min-width:0;overflow-wrap:anywhere}.ev-t b{display:block;font-size:14px;color:var(--text)}.ev-t p{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--text-muted)}.ev-t small{display:block;margin-top:6px;font-size:11.5px;color:var(--text-muted)}
+.ev-act{margin-top:10px;border:0;border-radius:12px;padding:10px 22px;font:800 14px 'DM Sans',sans-serif;color:#fff;background:var(--grad);box-shadow:0 6px 16px var(--primary-glow);cursor:pointer}.ev-act:disabled{opacity:.6}
+.ev-admin{margin-bottom:14px;padding:14px;border-radius:18px;background:var(--solid);border:1px solid var(--border)}.ev-admin[hidden],#ev-empty[hidden]{display:none}.ev-admin h3{margin:0 0 10px;font-size:15px;color:var(--text)}
+.ev-admin input,.ev-admin textarea,.ev-admin select{width:100%;margin-bottom:8px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--solid2);color:var(--text);font:600 14px 'DM Sans',sans-serif;-webkit-user-select:text;user-select:text;outline:0;resize:none}
+.iface-block.acc-min{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.acc-av{width:40px;height:40px;border-radius:50%;flex:none;object-fit:cover;background:var(--glass-fill)}
+.acc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.acc-min .account-email{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-min .account-plan-badge{display:flex;align-items:center;gap:6px;padding:0;border:0;border-radius:0;background:none;color:var(--text-muted);font-size:12px;font-weight:600;white-space:nowrap}
+.acc-min .plan-lbl{flex-direction:row;align-items:center;gap:6px;text-align:left}.acc-min .plan-lbl small{font-size:12px}.acc-min .seal{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -1759,7 +1773,7 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
 </div>
 
 <!-- AUTHENTIFICATION OBLIGATOIRE (overlay Google) -->
-<div id="auth-overlay"><div class="ax"><div class="ax-hero"><div class="ax-mark">Starky AI<small>Sports · un seul compte pour tous vos services</small></div></div><div class="ax-sheet"><div class="ax-tabs" role="tablist"><button type="button" id="tab-in" class="on" role="tab">Connexion</button><button type="button" id="tab-up" role="tab">Inscription</button></div><form id="form-in" novalidate><h2 class="ax-title">Content de vous revoir</h2><p class="ax-sub">Connectez-vous avec votre compte Starky AI.</p><div class="ax-f"><label for="auth-email">Adresse email</label><div class="ax-in"><input id="auth-email" type="email" placeholder="vous@exemple.com" autocomplete="email" autocapitalize="none"></div></div><div class="ax-f"><label for="auth-pw">Mot de passe</label><div class="ax-in"><input id="auth-pw" type="password" placeholder="Votre mot de passe" autocomplete="current-password"><button type="button" class="ax-eye" data-eye="auth-pw" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div></form><form id="form-up" novalidate hidden><h2 class="ax-title">Créer un compte</h2><p class="ax-sub">Un compte Starky AI donne accès à tous nos services.</p><div class="ax-f"><label for="su-name">Nom et prénom</label><div class="ax-in"><input id="su-name" type="text" placeholder="Ex. Kouamé Aka" autocomplete="name"></div></div><div class="ax-f"><label for="su-email">Adresse email</label><div class="ax-in"><input id="su-email" type="email" placeholder="vous@exemple.com" autocomplete="email" autocapitalize="none"></div></div><div class="ax-f"><label for="su-phone">Numéro de téléphone</label><div class="ax-in"><span class="ax-pre">+225</span><input id="su-phone" type="tel" placeholder="0712345678" autocomplete="tel-national" inputmode="numeric" maxlength="10"></div></div><div class="ax-f"><label for="su-pw">Mot de passe</label><div class="ax-in"><input id="su-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="su-pw" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="ax-f"><label for="su-pw2">Confirmer le mot de passe</label><div class="ax-in"><input id="su-pw2" type="password" placeholder="Retapez le mot de passe" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="su-pw2" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><label class="ax-terms"><input type="checkbox" id="su-terms"><span>J’accepte les conditions d’utilisation de Starky Sports.</span></label></form><p id="auth-err" role="alert"></p><button id="auth-google-btn" class="ax-go" type="button"><span id="auth-google-btn-label">Se connecter</span></button><p class="ax-foot">Mot de passe oublié ? La réinitialisation sera bientôt disponible.</p></div></div></div>
+<div id="auth-overlay"><div class="ax"><div class="ax-hero"><div class="ax-mark">Starky AI<small>Sports · un seul compte pour tous vos services</small></div></div><div class="ax-sheet"><div class="ax-tabs" role="tablist"><button type="button" id="tab-in" class="on" role="tab">Connexion</button><button type="button" id="tab-up" role="tab">Inscription</button></div><form id="form-in" novalidate><h2 class="ax-title">Content de vous revoir</h2><p class="ax-sub">Connectez-vous avec votre compte Starky AI.</p><div class="ax-f"><label for="auth-email">Adresse email</label><div class="ax-in"><input id="auth-email" type="email" placeholder="vous@exemple.com" autocomplete="email" autocapitalize="none"></div></div><div class="ax-f"><label for="auth-pw">Mot de passe</label><div class="ax-in"><input id="auth-pw" type="password" placeholder="Votre mot de passe" autocomplete="current-password"><button type="button" class="ax-eye" data-eye="auth-pw" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div></form><form id="form-up" novalidate hidden><h2 class="ax-title">Créer un compte</h2><p class="ax-sub">Un compte Starky AI donne accès à tous nos services.</p><div class="ax-f"><label for="su-name">Nom et prénom</label><div class="ax-in"><input id="su-name" type="text" placeholder="Ex. Kouamé Aka" autocomplete="name"></div></div><div class="ax-f"><label for="su-email">Adresse email</label><div class="ax-in"><input id="su-email" type="email" placeholder="vous@exemple.com" autocomplete="email" autocapitalize="none"></div></div><div class="ax-f"><label for="su-phone">Numéro de téléphone</label><div class="ax-in"><span class="ax-pre">+225</span><input id="su-phone" type="tel" placeholder="0712345678" autocomplete="tel-national" inputmode="numeric" maxlength="10"></div></div><div class="ax-f"><label for="su-pw">Mot de passe</label><div class="ax-in"><input id="su-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="su-pw" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="ax-f"><label for="su-pw2">Confirmer le mot de passe</label><div class="ax-in"><input id="su-pw2" type="password" placeholder="Retapez le mot de passe" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="su-pw2" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><label class="ax-terms"><input type="checkbox" id="su-terms"><span>J’accepte les conditions d’utilisation de Starky Sports.</span></label><p class="ax-foot" style="margin:0 0 12px;text-align:left">Le cadeau de bienvenue n’est offert qu’une seule fois par personne et par appareil. Si vous vous déconnectez ou supprimez votre compte, vous pourrez en créer un nouveau, mais sans cadeau. Une empreinte technique de l’appareil est utilisée uniquement pour éviter les cadeaux multiples.</p></form><p id="auth-err" role="alert"></p><button id="auth-google-btn" class="ax-go" type="button"><span id="auth-google-btn-label">Se connecter</span></button><p class="ax-foot">Mot de passe oublié ? La réinitialisation sera bientôt disponible.</p></div></div></div>
 
 <div id="paywall" class="paywall" hidden role="dialog" aria-modal="true" aria-labelledby="pw-title"><div class="pw-card"><div class="pw-ico"><i class="fas fa-lock"></i></div><h2 id="pw-title"></h2><p id="pw-msg"></p><button type="button" class="pw-btn main" id="pw-go">Voir les abonnements</button><button type="button" class="pw-btn" id="pw-back">Plus tard</button></div></div>
 <!-- MODALS AVATAR -->
@@ -1908,15 +1922,11 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
     <div id="interface-section" class="section">
         <div class="scroll-section">
             <div class="interface-container">
-                <div class="iface-block">
-                    <div class="iface-title"><i class="fas fa-user-circle"></i> Compte</div>
-                    <div class="account-profile">
-                        <img id="account-avatar" class="account-avatar" src="" alt="Photo de profil" referrerpolicy="no-referrer">
-                        <div class="account-email" id="account-email-display">Gérez votre compte Starky Sports</div>
-                    </div>
-                    <div class="account-status-row">
-                        <span class="account-status-label">Statut</span>
-                        <span class="account-plan-badge" id="account-plan-badge"><i class="fas fa-check-circle"></i> Plan gratuit actif</span>
+                <div class="iface-block acc-min">
+                    <img id="account-avatar" class="acc-av" src="" alt="" referrerpolicy="no-referrer">
+                    <div class="acc-txt">
+                        <div class="account-email" id="account-email-display">Starky Sports</div>
+                        <div class="account-plan-badge" id="account-plan-badge">Plan gratuit</div>
                     </div>
                 </div>
                 <div class="iface-block">
@@ -2053,10 +2063,18 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
     <!-- ÉVÉNEMENTS -->
     <div id="events-section" class="section">
         <div class="scroll-section" style="padding:15px;">
-            <div class="empty-state" style="height:auto;padding:60px 0;">
+            <div class="ev-admin" id="ev-admin" hidden>
+                <h3><i class="fas fa-bullhorn"></i> Envoyer un message à tous</h3>
+                <input id="ev-title" type="text" maxlength="100" placeholder="Titre (facultatif)">
+                <textarea id="ev-body" rows="3" maxlength="1000" placeholder="Votre message"></textarea>
+                <select id="ev-dur"><option value="1">Affiché 1 heure</option><option value="24" selected>Affiché 24 heures</option><option value="168">Affiché 7 jours</option><option value="0">Sans limite</option></select>
+                <button type="button" class="ev-act" id="ev-send" style="margin-top:2px;width:100%">Envoyer à tous</button>
+            </div>
+            <ul class="ev-list" id="ev-list"></ul>
+            <div class="empty-state" id="ev-empty" style="height:auto;padding:60px 0;">
                 <i class="fas fa-bell"></i>
                 <h3>Aucune notification</h3>
-                <p>Les annonces de l'administrateur apparaîtront ici</p>
+                <p>Vos cadeaux et les annonces de l'administrateur apparaîtront ici</p>
             </div>
         </div>
     </div>
@@ -3390,6 +3408,7 @@ let previousMainSection = 'forecasts';
 
 function showSection(id) {
     if (window.starkyGate && !window.starkyGate(id)) return;
+    if (id === 'events' && window.starkyEvents) window.starkyEvents.opened();
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     closeSearchBar();
@@ -4529,7 +4548,7 @@ refresh();
 
   /* badge (Paramètres uniquement) : jaune = journalier/hebdo, vert = mensuel/annuel, bleu = admin */
   function paint(){
-    var ok=on(),pb=$('account-plan-badge'),ss=$('sub-status');
+    var ok=on(),pb=$('account-plan-badge'),ss=$('sub-status'),ea=$('ev-admin');if(ea)ea.hidden=!adm();
     if(pb){
       pb.className='account-plan-badge'+(ok?' seal-on':'');pb.textContent='';
       if(ok){
@@ -4537,7 +4556,7 @@ refresh();
         var s=document.createElement('span'),b=document.createElement('b'),m=document.createElement('small');
         s.className='plan-lbl';b.textContent=adm()?'Administrateur':'Premium '+(PN[A.plan]||A.plan);m.textContent=adm()?'Accès illimité':'Expire le '+fdt(A.ends_at);
         s.append(b,m);pb.append(s);
-      }else{pb.innerHTML='<i class="fas fa-check-circle"></i> ';pb.append('Plan gratuit actif')}
+      }else{pb.append('Plan gratuit')}
     }
     if(ss){ss.classList.toggle('on',ok);ss.textContent='';var b2=document.createElement('b');
       b2.textContent=ok?(adm()?'Administrateur · accès illimité':'Premium '+(PN[A.plan]||A.plan)+' · reste '+left()):'Aucun abonnement actif';
@@ -4557,10 +4576,10 @@ refresh();
     }).catch(function(){});
   }
   function loadAccess(){
-    var g=gen;loadPlans();
+    var g=gen;loadPlans();loadEvents();
     return token().then(function(t){return api('/rest/v1/rpc/my_access',{m:'POST',tok:t,b:{}})}).then(function(r){
       if(g!==gen)return;
-      var x=Array.isArray(r)?r[0]:r;A=window.starkyAccess=x&&x.active?x:{active:false};paint();
+      var x=Array.isArray(r)?r[0]:r;A=window.starkyAccess=x&&x.active?x:{active:false};paint();enforce();drawEvents();
     }).catch(function(){});
   }
 
@@ -4581,6 +4600,105 @@ refresh();
     try{navigator.clipboard.writeText(v).then(ok,function(){})}catch(x){}
   });
 
+
+  /* ---------- cadeaux & messages (section Notifications) ---------- */
+  var evs={g:[],n:[]},SEEN='starky_seen_ev';
+  function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function seenIds(){try{return JSON.parse(localStorage.getItem(SEEN)||'[]')}catch(e){return[]}}
+  function dot(){
+    var s=seenIds();
+    hasNewEvents=evs.g.some(function(x){return !x.claimed_at&&s.indexOf(x.id)<0})||evs.n.some(function(x){return s.indexOf(x.id)<0});
+    var d=$('events-dot');if(d)d.classList.toggle('active',hasNewEvents);
+  }
+  function drawEvents(){
+    var ul=$('ev-list');if(!ul)return;ul.textContent='';
+    evs.g.forEach(function(g){
+      var c=mk('li','ev-card gift'),ic=mk('div','ev-ic'),t=mk('div','ev-t');ic.innerHTML='<i class="fas fa-gift"></i>';
+      t.append(mk('b','','🎁 Cadeau de bienvenue'),mk('p','','Un abonnement '+(PN[g.plan]||g.plan)+' ('+g.days+' jours) vous est offert. Il démarre dès que vous touchez Activer.'));
+      if(g.claimed_at)t.append(mk('small','','Activé le '+fdt(g.claimed_at)));
+      else{var b=mk('button','ev-act','Activer');b.type='button';b.addEventListener('click',function(){activate(g,b)});t.append(b)}
+      c.append(ic,t);ul.appendChild(c);
+    });
+    evs.n.forEach(function(n){
+      var c=mk('li','ev-card'),ic=mk('div','ev-ic'),t=mk('div','ev-t');ic.innerHTML='<i class="fas fa-bullhorn"></i>';
+      t.append(mk('b','',n.title||'Message'),mk('p','',n.body),mk('small','',fdt(n.created_at)));
+      if(adm()){var x=mk('button','ev-act','Supprimer');x.type='button';x.style.background='#c0392b';x.style.boxShadow='none';x.addEventListener('click',function(){if(!confirm('Supprimer ce message pour tous les utilisateurs de Starky Sports ?'))return;token().then(function(t){return api('/rest/v1/sports_messages?id=eq.'+encodeURIComponent(n.id),{m:'DELETE',tok:t})}).then(function(){toast('Message supprimé.','success');loadEvents()}).catch(function(e){toast(e.message,'error')})});t.append(x)}
+      c.append(ic,t);ul.appendChild(c);
+    });
+    $('ev-empty').hidden=ul.children.length>0;dot();
+  }
+  function loadEvents(){
+    var g=gen;
+    return token().then(function(t){return Promise.all([
+      api('/rest/v1/gifts?select=id,plan,days,created_at,claimed_at&order=created_at.desc',{tok:t}).catch(function(){return[]}),
+      api('/rest/v1/sports_messages?select=id,title,body,created_at,expires_at&order=created_at.desc&limit=50',{tok:t}).catch(function(){return[]})])})
+    .then(function(r){
+      if(g!==gen)return;
+      evs.g=Array.isArray(r[0])?r[0]:[];
+      evs.n=(Array.isArray(r[1])?r[1]:[]).filter(function(n){return !n.expires_at||new Date(n.expires_at)>new Date()});
+      drawEvents();
+    }).catch(function(){});
+  }
+  function toast(m,k){if(window.showToast)showToast(m,k,3500)}
+  function activate(g,b){
+    b.disabled=true;b.textContent='Activation…';
+    token().then(function(t){return api('/rest/v1/rpc/activate_gift',{m:'POST',tok:t,b:{p_id:g.id}})}).then(function(){
+      toast('Abonnement '+(PN[g.plan]||g.plan)+' activé pour '+g.days+' jours !','success');loadAccess();loadEvents();
+    }).catch(function(e){b.disabled=false;b.textContent='Activer';toast(/already/.test(e.message)?'Ce cadeau est déjà activé.':e.message,'error')});
+  }
+  window.starkyEvents={opened:function(){
+    var s=seenIds();evs.g.concat(evs.n).forEach(function(x){if(s.indexOf(x.id)<0)s.push(x.id)});
+    try{localStorage.setItem(SEEN,JSON.stringify(s.slice(-200)))}catch(e){}dot();loadEvents();
+  }};
+  $('ev-send').addEventListener('click',function(){
+    var b=this,body=$('ev-body').value.trim(),title=$('ev-title').value.trim(),hrs=+$('ev-dur').value;
+    if(!adm())return;if(!body)return toast('Écrivez un message.','error');
+    b.disabled=true;
+    token().then(function(t){return api('/rest/v1/sports_messages',{m:'POST',tok:t,b:{body:body,title:title||null,expires_at:hrs?new Date(Date.now()+hrs*3600000).toISOString():null}})})
+      .then(function(){$('ev-body').value='';$('ev-title').value='';toast('Message envoyé à tous les utilisateurs.','success');loadEvents()})
+      .catch(function(e){toast(e.message,'error')}).then(function(){b.disabled=false});
+  });
+  /* abonnement terminé : retour au basique (sorties des sections payantes) */
+  function enforce(){
+    if(typeof currentSection==='undefined')return;
+    var cs=currentSection,need=cs==='icegame'?'surebets':cs==='pros'?'combines':null;
+    if(need&&!(on()&&A[need])){showSection('forecasts');window.starkyGate(cs)}
+  }
+
+  function mkId(){return(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)+Math.random().toString(16).slice(2)).replace(/-/g,'')}
+  function cyrb(s){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(16)}
+  function idb(op,val){
+    return new Promise(function(res){
+      try{var r=indexedDB.open('starky_d',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};
+        r.onsuccess=function(){try{var st=r.result.transaction('k',op==='set'?'readwrite':'readonly').objectStore('k'),q=op==='set'?st.put(val,'dev'):st.get('dev');q.onsuccess=function(){res(q.result)};q.onerror=function(){res(null)}}catch(e){res(null)}};
+        r.onerror=function(){res(null)}}catch(e){res(null)}
+    });
+  }
+  /* empreinte technique : caractéristiques matérielles qui survivent à l'effacement des données du navigateur */
+  function fpRaw(){
+    var p=[],n=navigator,s=screen;
+    try{p.push(Math.max(s.width,s.height),Math.min(s.width,s.height),s.colorDepth,window.devicePixelRatio||1)}catch(e){}
+    try{p.push(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
+    p.push(n.platform,n.language,n.hardwareConcurrency,n.deviceMemory,n.maxTouchPoints);
+    try{var c=document.createElement('canvas');c.width=200;c.height=40;var x=c.getContext('2d');x.textBaseline='top';x.font='16px Arial';x.fillStyle='#f60';x.fillRect(10,5,80,20);x.fillStyle='#069';x.fillText('Starky 123',4,8);p.push(cyrb(c.toDataURL()))}catch(e){}
+    try{var g=document.createElement('canvas').getContext('webgl'),ex=g&&g.getExtension('WEBGL_debug_renderer_info');if(ex)p.push(g.getParameter(ex.UNMASKED_VENDOR_WEBGL),g.getParameter(ex.UNMASKED_RENDERER_WEBGL))}catch(e){}
+    return p.join('|');
+  }
+  function fpHash(){
+    var r=fpRaw();
+    return(window.crypto&&crypto.subtle?crypto.subtle.digest('SHA-256',new TextEncoder().encode(r)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}):Promise.resolve(cyrb(r))).catch(function(){return cyrb(r)});
+  }
+  /* identifiant d'appareil : stockage local + cookie + IndexedDB (on restaure les copies manquantes) */
+  function ids(){
+    var v=null;try{v=localStorage.getItem('starky_dev')}catch(e){}
+    if(!v){var m=document.cookie.match(/(?:^|; )starky_dev=([^;]+)/);v=m&&m[1]}
+    return(v&&v.length>=16?Promise.resolve(v):idb('get').then(function(x){return x&&x.length>=16?x:mkId()})).then(function(d){
+      try{localStorage.setItem('starky_dev',d)}catch(e){}
+      document.cookie='starky_dev='+d+';max-age=63072000;path=/;SameSite=Lax';idb('set',d);
+      return fpHash().then(function(f){return{d:d,f:f}});
+    });
+  }
+  ids();
   /* session */
   var err=$('auth-err'),btn=$('auth-google-btn'),mode='in';
   function msg(t,good){err.textContent=t||'';err.className=good?'ok':''}
@@ -4593,7 +4711,7 @@ refresh();
     loadAccess();
   }
   function lock(){
-    reset();document.body.classList.add('auth-locked');$('paywall').hidden=true;
+    reset();evs={g:[],n:[]};drawEvents();document.body.classList.add('auth-locked');$('paywall').hidden=true;
     var d=$('account-email-display'),a=$('account-avatar');if(d)d.textContent='Gérez votre compte Starky Sports';if(a)a.src='';
   }
   function tab(m){
@@ -4627,7 +4745,7 @@ refresh();
     if(pw!==$('su-pw2').value)return msg('Les mots de passe ne correspondent pas.');
     if(!$('su-terms').checked)return msg('Acceptez les conditions d’utilisation.');
     msg('');btn.classList.add('loading');
-    api('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',b:{email:em,password:pw,data:{full_name:n,phone:ph}}})
+    ids().then(function(I){return api('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',b:{email:em,password:pw,data:{full_name:n,phone:ph,signup_source:'sports',device_id:I.d,fp:I.f}}})})
       .then(function(d){
         if(d.access_token){reset();save(toS(d));show(em);return}
         tab('in');$('auth-email').value=em;msg('Compte créé. Confirmez votre email, puis connectez-vous.',true);
@@ -4643,7 +4761,7 @@ refresh();
   (sess?token().then(function(t){return api('/auth/v1/user',{tok:t})}):Promise.resolve(null)).catch(function(){return null}).then(function(u){
     setTimeout(function(){document.body.classList.remove('auth-checking');if(u)show(u.email);else{lock();if(pend)msg(pend)}},Math.max(0,MIN-(Date.now()-t0)));
   });
-  setInterval(paint,60000);setInterval(function(){if(sess&&!document.hidden)loadAccess()},300000);
+  setInterval(function(){if(A.active&&A.plan!=='admin'&&A.ends_at&&new Date(A.ends_at)<=new Date()){loadAccess()}else{paint();enforce()}},60000);setInterval(function(){if(sess&&!document.hidden&&!document.body.classList.contains('auth-locked'))loadEvents()},60000);setInterval(function(){if(sess&&!document.hidden)loadAccess()},300000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&sess&&!document.body.classList.contains('auth-locked'))loadAccess()});
 })();
 </script>
