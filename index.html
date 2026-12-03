@@ -1514,13 +1514,14 @@
         }
         .sb-slip-label{font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .sb-slip-cote{font:800 19px/1.1 'Bricolage Grotesque','DM Sans',sans-serif;font-variant-numeric:tabular-nums}
-        /* code coupon : pastille discrète, un toucher = copie ; "indisponible" en texte grisé */
-        .sb-code{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;max-width:100%;margin-top:2px;padding:3px 8px;border:0;border-radius:8px;font:700 10.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2px;color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent}
+        /* code coupon : mis en avant, pastille pleine largeur, bordure pointillée, un toucher = copie */
+        .sb-code{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;margin-top:4px;padding:7px 10px;border:1.5px dashed color-mix(in srgb,var(--primary) 70%,transparent);border-radius:10px;font:800 12.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.6px;color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .2s}
+        .sb-code:active{transform:scale(.97)}
         .sb-code span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .sb-code i{font-size:9.5px;flex:none}
-        .sb-code.done{color:var(--success);background:color-mix(in srgb,var(--success) 14%,transparent)}
-        .sb-modal-issue .sb-code{margin:6px 0 2px;padding:4px 10px;font-size:11.5px}
-        .sb-code.off{cursor:default;padding-left:0;font-family:inherit;font-weight:600;letter-spacing:0;color:var(--text-muted);background:none;opacity:.75}
+        .sb-code i{font-size:11px;flex:none}.sb-code .sb-copy{opacity:.8}
+        .sb-code.done{color:var(--success);border-color:var(--success);background:color-mix(in srgb,var(--success) 16%,transparent)}
+        .sb-code.off{cursor:default;border:1.5px dashed color-mix(in srgb,var(--text) 18%,transparent);background:none;font-family:inherit;font-weight:600;letter-spacing:0;font-size:11.5px;color:var(--text-muted);opacity:.7}
+        .sb-modal-issue .sb-code{margin:8px auto 2px;max-width:260px;padding:9px 12px;font-size:14px}
         /* 3 options (ou carte étroite) : la ligne s'adapte en masquant le nom du bookmaker, la pastille reste */
         @container (max-width:420px){
             .sb-slips[data-n="3"] .sb-bk-name{display:none}
@@ -1715,25 +1716,35 @@ body{--solid:#FFFFFF;--solid2:#EEEEF8}body.bg-black{--solid:#16162E;--solid2:#0B
 .tp-hubic{width:46px;height:46px;flex:none;border-radius:14px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
 .tp-hubtx{flex:1;min-width:0}.tp-hubtx b{display:block;font-size:15px}.tp-hubtx small{display:block;margin-top:3px;font-size:12.5px;color:var(--text-muted)}
 .tp-back{border:0;background:none;color:var(--primary);font:700 13px 'DM Sans',sans-serif;padding:4px 2px 12px;cursor:pointer}
-.tp-demo{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;background:rgba(245,184,46,.2);color:#F5B82E}
-.tp-stage{position:relative}
-.tp-calc{margin-top:12px;padding:14px;border-radius:18px;border:1px solid var(--border);background:var(--solid)}
+.tp-start{display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 8px}
+.tp-poster{width:100%;padding:34px 20px;border-radius:26px;text-align:center;color:#fff;background:linear-gradient(160deg,#0B0B1E,#1d1b4a 60%,#3a2f8f);box-shadow:0 16px 44px rgba(0,0,0,.35)}
+.tp-poster-ic{width:74px;height:74px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:var(--grad);box-shadow:0 0 0 10px rgba(255,255,255,.07)}
+.tp-poster h2{margin:0 0 8px;font-size:22px}.tp-poster p{margin:0;font-size:13px;line-height:1.6;opacity:.8}
+.tp-go{width:100%;border:0;border-radius:18px;padding:17px;font:800 16px 'DM Sans',sans-serif;color:#fff;background:var(--grad);box-shadow:0 10px 26px var(--primary-glow);cursor:pointer}
+.tp-film{padding:12px 12px 14px;border-radius:24px;color:#fff;background:#0B0B1E;box-shadow:0 16px 44px rgba(0,0,0,.4)}
+.tp-film[hidden],.tp-start[hidden]{display:none}
+.tp-topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:12px}
+.tp-rec{display:inline-flex;align-items:center;gap:7px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.tp-rec i{width:8px;height:8px;border-radius:50%;background:#ff4d6d;animation:tpRec 1.2s ease-in-out infinite}@keyframes tpRec{50%{opacity:.25}}
+#tp-time{margin-left:auto;opacity:.7;font-variant-numeric:tabular-nums}
+.tp-topbar button{width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-size:12px}
+.tp-stage{position:relative;cursor:pointer}
+.tp-stage .sb-id,.tp-stage .sb-pct,.tp-stage .sb-slips,.tp-stage .sb-market,.tp-stage .sb-calc,.tp-stage .tp-in,.tp-stage .tp-row,.tp-stage .tp-gain{transition:opacity .45s,filter .45s}
+.tp-dim{opacity:.18;filter:saturate(.2)}
+.tp-tap{animation:tpTap .7s ease-in-out infinite}@keyframes tpTap{50%{transform:scale(.92)}}
+.tp-calc{margin-top:12px;padding:14px;border-radius:18px;background:var(--solid);border:1px solid var(--border)}
 .tp-calc-h{font-size:13px;font-weight:800;margin-bottom:10px;color:var(--text)}
 .tp-in{display:flex;align-items:baseline;gap:8px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--primary);color:var(--text-muted);font-size:13px}.tp-in b{flex:1;font-size:20px;color:var(--text)}
 .tp-res{margin-top:10px;display:flex;flex-direction:column;gap:8px}
 .tp-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--text-muted)}.tp-row b{color:var(--text);white-space:nowrap}
 .tp-gain{padding:10px 12px;border-radius:12px;background:rgba(31,168,85,.16);color:#1FA855;font-weight:800;font-size:13px;text-align:center}
-.tp-on{outline:2px solid var(--primary);outline-offset:3px;border-radius:14px;animation:tpPulse 1.4s ease-in-out infinite}
-@keyframes tpPulse{50%{box-shadow:0 0 0 7px var(--primary-glow)}}
-.tp-tap{animation:tpTap .7s ease-in-out infinite}@keyframes tpTap{50%{transform:scale(.93)}}
-.tp-cap{margin-top:14px;padding:14px;border-radius:18px;background:var(--solid);border:1px solid var(--border);min-height:116px}
-.tp-step{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--primary)}
-.tp-cap h3{margin:4px 0 6px;font-size:16px;color:var(--text)}.tp-cap p{margin:0;font-size:13.5px;line-height:1.55;color:var(--text-muted)}
-.tp-bar{height:6px;margin-top:12px;border-radius:6px;background:rgba(127,127,160,.2);overflow:hidden}.tp-fill{height:100%;width:0;background:var(--grad)}
-.tp-ctl{display:flex;align-items:center;gap:10px;margin-top:10px}
-.tp-ctl button{border:0;border-radius:12px;padding:10px 16px;font:800 13px 'DM Sans',sans-serif;cursor:pointer;color:#fff;background:var(--grad)}
-.tp-ctl button.alt{background:var(--solid);color:var(--text);border:1px solid var(--border)}.tp-ctl span{margin-left:auto;font-size:12px;color:var(--text-muted)}
-.tp-scenes{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}.tp-scenes button{flex:none;border:1px solid var(--border);background:var(--solid);color:var(--text-muted);border-radius:20px;padding:7px 12px;font:700 12px 'DM Sans',sans-serif;cursor:pointer}.tp-scenes button.on{border-color:var(--primary);color:var(--primary)}
+.tp-paused{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:16px;background:rgba(11,11,30,.72);font-size:13px;font-weight:700}
+.tp-paused[hidden]{display:none}.tp-paused i{font-size:30px}
+.tp-sub{margin-top:14px;min-height:104px;text-align:center}
+.tp-sub small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9d96ff}
+.tp-sub b{display:block;margin:4px 0 6px;font-size:16px}.tp-sub span{display:block;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.88)}
+.tp-sub.in{animation:tpIn .5s both}@keyframes tpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tp-bar{height:4px;margin-top:10px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}.tp-fill{height:100%;width:0;background:var(--grad)}
 .tpa-list{display:flex;flex-direction:column;gap:10px}
 .tpa-step{display:flex;gap:12px;padding:14px;border-radius:16px;background:var(--solid);border:1px solid var(--border)}
 .tpa-n{width:30px;height:30px;flex:none;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
@@ -1953,23 +1964,28 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
     <div id="tutosb-section" class="section">
         <div class="scroll-section" style="padding:15px;">
             <button type="button" class="tp-back" data-go="tutorial"><i class="fas fa-arrow-left"></i> Tutoriel</button>
-            <span class="tp-demo">Exemple fictif · aucune vraie cote</span>
-            <div class="tp-stage">
-                <div id="tp-card"></div>
-                <div class="tp-calc" id="tp-calc" hidden>
-                    <div class="tp-calc-h">Calculateur de mise</div>
-                    <div class="tp-in"><span>Budget</span><b id="tp-budget">&nbsp;</b><span>XOF</span></div>
-                    <div class="tp-res" id="tp-res" hidden>
-                        <div class="tp-row"><span>Plus de 2,5 · 1xBet (2,00)</span><b>5 181 XOF</b></div>
-                        <div class="tp-row"><span>Moins de 2,5 · Betmomo (2,15)</span><b>4 819 XOF</b></div>
-                        <div class="tp-gain">Gain garanti ≈ 361 XOF (+3,62 %)</div>
-                    </div>
-                </div>
+            <div class="tp-start" id="tp-start">
+                <div class="tp-poster"><span class="tp-poster-ic"><i class="fas fa-play"></i></span><h2>Tutoriel SureBet</h2><p>Mini film · 1 min 26<br>Exemple fictif, aucune vraie cote</p></div>
+                <button type="button" class="tp-go" id="tp-go">Démarrer le tuto</button>
             </div>
-            <div class="tp-cap"><div class="tp-step" id="tp-step"></div><h3 id="tp-title"></h3><p id="tp-txt"></p></div>
-            <div class="tp-bar"><div class="tp-fill" id="tp-fill"></div></div>
-            <div class="tp-ctl"><button type="button" id="tp-play">Pause</button><button type="button" class="alt" id="tp-restart">Recommencer</button><span id="tp-time">0:00 / 1:26</span></div>
-            <div class="tp-scenes" id="tp-scenes"></div>
+            <div class="tp-film" id="tp-film" hidden>
+                <div class="tp-topbar"><span class="tp-rec"><i></i>Tuto en cours</span><span id="tp-time">0:00 / 1:26</span><button type="button" id="tp-restart" aria-label="Recommencer"><i class="fas fa-redo"></i></button><button type="button" id="tp-close" aria-label="Fermer le tuto"><i class="fas fa-times"></i></button></div>
+                <div class="tp-stage" id="tp-stage" role="button" tabindex="0" aria-label="Pause ou lecture">
+                    <div id="tp-card"></div>
+                    <div class="tp-calc" id="tp-calc" hidden>
+                        <div class="tp-calc-h">Calculateur de mise</div>
+                        <div class="tp-in"><span>Budget</span><b id="tp-budget">&nbsp;</b><span>XOF</span></div>
+                        <div class="tp-res" id="tp-res" hidden>
+                            <div class="tp-row"><span>Plus de 2,5 · 1xBet (2,00)</span><b>5 181 XOF</b></div>
+                            <div class="tp-row"><span>Moins de 2,5 · Betmomo (2,15)</span><b>4 819 XOF</b></div>
+                            <div class="tp-gain">Gain garanti ≈ 361 XOF (+3,62 %)</div>
+                        </div>
+                    </div>
+                    <div class="tp-paused" id="tp-paused" hidden><i class="fas fa-play"></i><span>En pause · touchez pour reprendre</span></div>
+                </div>
+                <div class="tp-sub" id="tp-sub"><small id="tp-step"></small><b id="tp-title"></b><span id="tp-txt"></span></div>
+                <div class="tp-bar"><div class="tp-fill" id="tp-fill"></div></div>
+            </div>
         </div>
     </div>
 
@@ -4263,7 +4279,7 @@ function quand(s) {
 function couponHtml(i) {
     const c = String(i.code_coupon || '').trim();
     return c
-        ? `<button type="button" class="sb-code" data-code="${escapeHtml(c)}" title="Copier le code coupon"><i class="fas fa-ticket-alt"></i><span>${escapeHtml(c)}</span></button>`
+        ? `<button type="button" class="sb-code" data-code="${escapeHtml(c)}" title="Copier le code coupon"><i class="fas fa-ticket-alt"></i><span>${escapeHtml(c)}</span><i class="fas fa-copy sb-copy"></i></button>`
         : `<span class="sb-code off"><i class="fas fa-ticket-alt"></i><span>Code indisponible</span></span>`;
 }
 function card(s) {
@@ -4801,69 +4817,74 @@ refresh();
     }
     window.open(u,'_blank','noopener');
   };
-  /* ---------- tutoriel SureBet : lecture animée, reprise là où on s'est arrêté ---------- */
-  var TPK='starky_tuto_sb',TOTAL=86,tpT=0,tpOn=false,tpTimer=null,tpLast=0,tpIdx=-1,tpSave=0,tpInited=false;
+  /* ---------- tutoriel SureBet : mini film (bouton unique, projecteur sur l'élément expliqué) ---------- */
+  var TPK='starky_tuto_sb',TOTAL=86,tpT=0,tpOn=false,tpTimer=null,tpLast=0,tpIdx=-1,tpSave=0,tpInited=false,tpEnd=null;
   var SC=[
-    {t:0,n:'La carte',s:'.sb-card',h:'Une carte SureBet',x:'Voici une carte SureBet de l’application. Elle réunit un même match et deux cotes proposées par deux bookmakers différents.'},
-    {t:7,n:'Le match',s:'.sb-id',h:'Le match',x:'Ici, l’équipe A reçoit l’équipe B. Vous voyez le championnat, le sport et l’heure du match. Vérifiez toujours que le match n’a pas encore commencé.'},
-    {t:15,n:'Le profit',s:'.sb-pct',h:'Le profit garanti',x:'+3,62 % : c’est le gain assuré si vous répartissez bien vos mises sur les deux issues, quel que soit le résultat du match.'},
-    {t:24,n:'Les paris',s:'.sb-slips',h:'Les deux paris à placer',x:'Chaque ligne est un pari : un bookmaker, une issue, une cote. Ici : « Plus de 2,5 » chez 1xBet à 2,00 et « Moins de 2,5 » chez Betmomo à 2,15. Sous chaque pari, le code coupon : touchez-le pour le copier (1xBet et Bet360 ; indisponible chez Betmomo). Il faut placer les deux paris.'},
-    {t:34,n:'Le marché',s:'.sb-market',h:'Le marché',x:'Le marché indique le type de pari : ici, le total de buts du match. Les deux paris portent sur le même match et la même période : c’est ce qui rend le gain certain.'},
-    {t:42,n:'Calculer',s:'.sb-calc',h:'Calculer la mise',x:'Touchez « Calculer mise » pour savoir combien miser sur chaque pari.'},
-    {t:49,n:'Budget',s:'#tp-calc',h:'Votre budget',x:'Entrez votre budget total, par exemple 10 000 XOF.'},
-    {t:57,n:'Répartition',s:'#tp-res',h:'La répartition',x:'L’application répartit pour vous : 5 181 XOF sur « Plus de 2,5 » chez 1xBet et 4 819 XOF sur « Moins de 2,5 » chez Betmomo.'},
-    {t:66,n:'Résultat',s:'.tp-gain',h:'Le résultat',x:'S’il y a plus de 2,5 buts : 5 181 × 2,00 = 10 362 XOF. S’il y en a moins : 4 819 × 2,15 ≈ 10 361 XOF. Dans les deux cas, environ 361 XOF de gain pour 10 000 misés.'},
-    {t:77,n:'À retenir',s:'',h:'À retenir',x:'Placez les deux paris rapidement : les cotes changent vite. Vérifiez-les sur le site du bookmaker avant de valider. Jouez de façon responsable.'}];
+    {t:0,k:[],h:'Une carte SureBet',x:'Voici une carte SureBet de l’application. Elle réunit un même match et deux cotes proposées par deux bookmakers différents.'},
+    {t:7,k:['.sb-id'],h:'Le match',x:'Ici, l’équipe A reçoit l’équipe B. Vous voyez le championnat, le sport et l’heure du match. Vérifiez toujours que le match n’a pas encore commencé.'},
+    {t:15,k:['.sb-pct'],h:'Le profit garanti',x:'+3,62 % : c’est le gain assuré si vous répartissez bien vos mises sur les deux issues, quel que soit le résultat du match.'},
+    {t:24,k:['.sb-slips'],h:'Les deux paris à placer',x:'Chaque colonne est un pari : un bookmaker, une issue, une cote. Ici : « Plus de 2,5 » chez 1xBet à 2,00 et « Moins de 2,5 » chez Betmomo à 2,15. Sous chaque pari, le code coupon : touchez-le pour le copier (1xBet et Bet360 ; indisponible chez Betmomo). Il faut placer les deux paris.'},
+    {t:34,k:['.sb-market'],h:'Le marché',x:'Le marché indique le type de pari : ici, le total de buts du match. Les deux paris portent sur le même match et la même période : c’est ce qui rend le gain certain.'},
+    {t:42,k:['.sb-calc'],tap:1,h:'Calculer la mise',x:'Touchez « Calculer mise » pour savoir combien miser sur chaque pari.'},
+    {t:49,k:['.tp-in'],h:'Votre budget',x:'Entrez votre budget total, par exemple 10 000 XOF.'},
+    {t:57,k:['.tp-row'],h:'La répartition',x:'L’application répartit pour vous : 5 181 XOF sur « Plus de 2,5 » chez 1xBet et 4 819 XOF sur « Moins de 2,5 » chez Betmomo.'},
+    {t:66,k:['.tp-gain'],h:'Le résultat',x:'S’il y a plus de 2,5 buts : 5 181 × 2,00 = 10 362 XOF. S’il y en a moins : 4 819 × 2,15 ≈ 10 361 XOF. Dans les deux cas, environ 361 XOF de gain pour 10 000 misés.'},
+    {t:77,k:[],h:'À retenir',x:'Placez les deux paris rapidement : les cotes changent vite. Vérifiez-les sur le site du bookmaker avant de valider. Jouez de façon responsable.'}];
+  var ATOMS=['.sb-id','.sb-pct','.sb-slips','.sb-market','.sb-calc','.tp-in','.tp-row','.tp-gain'];
   function mmss(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
   function tpCardHtml(){
     var bl=typeof bookLogo==='function'?bookLogo:function(b){return '<span>'+b+'</span>'},ct=typeof fmtCote==='function'?fmtCote:function(c){return Number(c).toFixed(2)};
     var sp=typeof sportBadge==='function'?sportBadge({sport:'foot'}):'';
-    function slip(b,l,c,code){return '<div class="sb-slip">'+bl(b)+'<div class="sb-slip-label">'+l+'</div><div class="sb-slip-cote">'+ct(c)+'</div>'+(code?'<button type="button" class="sb-code" data-demo="1" data-code="'+code+'"><i class="fas fa-ticket-alt"></i><span>'+code+'</span></button>':'<span class="sb-code off"><i class="fas fa-ticket-alt"></i><span>Code indisponible</span></span>')+'</div>'}
+    function slip(b,l,c,code){return '<div class="sb-slip">'+bl(b)+'<div class="sb-slip-label">'+l+'</div><div class="sb-slip-cote">'+ct(c)+'</div>'+(code?'<button type="button" class="sb-code" data-demo="1" data-code="'+code+'"><i class="fas fa-ticket-alt"></i><span>'+code+'</span><i class="fas fa-copy sb-copy"></i></button>':'<span class="sb-code off"><i class="fas fa-ticket-alt"></i><span>Code indisponible</span></span>')+'</div>'}
     return '<div class="sb-card"><div class="sb-top"><div class="sb-id"><div class="sb-match">Équipe A<span class="sb-vs">vs</span>Équipe B</div><div class="sb-league">'+sp+'Ligue exemple · Démo</div><div class="sb-when"><i class="fas fa-calendar-alt"></i>Aujourd’hui · 20:45</div></div><div class="sb-pct">+3.62%</div></div><div class="sb-slips" data-n="2" style="--n:2">'+slip('1xbet','Plus de 2.5',2,'1XDEMO24')+slip('betmomo','Moins de 2.5',2.15,'')+'</div><div class="sb-foot"><span class="sb-market">Total buts</span><button type="button" class="sb-calc"><i class="fas fa-calculator"></i><span>Calculer mise</span></button></div></div>';
   }
-  function tpInit(){
-    if(tpInited)return;tpInited=true;
-    $('tp-card').innerHTML=tpCardHtml();
-    var w=$('tp-scenes');SC.forEach(function(s,i){var b=mk('button','',s.n);b.type='button';b.addEventListener('click',function(){tpT=s.t;tpIdx=-1;tpDraw();tpStore();if(!tpOn)tpPlay()});w.appendChild(b)});
-  }
+  function tpInit(){if(tpInited)return;tpInited=true;$('tp-card').innerHTML=tpCardHtml()}
   function tpStore(){try{localStorage.setItem(TPK,String(tpT))}catch(e){}}
   function tpStored(){var v=0;try{v=parseFloat(localStorage.getItem(TPK)||'0')||0}catch(e){}return v}
   function tpHub(){
     var v=tpStored(),el=$('tp-sb-state');if(!el)return;
-    el.textContent=v>=TOTAL?'Terminé · revoir le tutoriel':v>1?'Reprendre à '+mmss(v)+' · '+mmss(TOTAL)+' au total':'Tutoriel animé · 1 min 26';
+    el.textContent=v>=TOTAL?'Terminé · revoir le mini film':v>1?'Reprendre à '+mmss(v)+' · '+mmss(TOTAL)+' au total':'Mini film · 1 min 26';
   }
   function tpDraw(){
-    var i=0;SC.forEach(function(s,k){if(tpT>=s.t)i=k});
-    document.querySelectorAll('#tutosb-section .tp-on,#tutosb-section .tp-tap').forEach(function(e){e.classList.remove('tp-on','tp-tap')});
-    var sc=SC[i];
-    if(sc.s){var t=document.querySelector('#tutosb-section '+sc.s);if(t){t.classList.add('tp-on');if(sc.s==='.sb-calc')t.classList.add('tp-tap')}}
+    var i=0;SC.forEach(function(s,k){if(tpT>=s.t)i=k});var sc=SC[i],keep=sc.k||[];
+    document.querySelectorAll('#tp-stage .tp-tap').forEach(function(e){e.classList.remove('tp-tap')});
+    ATOMS.forEach(function(sel){document.querySelectorAll('#tp-stage '+sel).forEach(function(el){
+      var kept=!keep.length||keep.some(function(k){return el.matches(k)});el.classList.toggle('tp-dim',!kept)})});
+    if(sc.tap){var b=document.querySelector('#tp-stage .sb-calc');if(b)b.classList.add('tp-tap')}
     if(i!==tpIdx){tpIdx=i;$('tp-step').textContent='Étape '+(i+1)+' sur '+SC.length;$('tp-title').textContent=sc.h;$('tp-txt').textContent=sc.x;
-      document.querySelectorAll('#tp-scenes button').forEach(function(b,k){b.classList.toggle('on',k===i)})}
+      var sub=$('tp-sub');sub.classList.remove('in');void sub.offsetWidth;sub.classList.add('in')}
     $('tp-calc').hidden=tpT<49;
     var ch=tpT<50?0:Math.min(5,Math.floor((tpT-50)/0.6)+1);
     $('tp-budget').textContent=ch?(['1','10','100','1 000','10 000'][ch-1]||'10 000'):'\u00a0';
     $('tp-res').hidden=tpT<57;
     $('tp-fill').style.width=Math.min(100,tpT/TOTAL*100)+'%';
     $('tp-time').textContent=mmss(tpT)+' / '+mmss(TOTAL);
-    $('tp-play').textContent=tpOn?'Pause':(tpT>=TOTAL?'Revoir':'Lecture');
+    $('tp-paused').hidden=tpOn||$('tp-film').hidden||tpT>=TOTAL;
+  }
+  function tpShowStart(){
+    tpPause();$('tp-film').hidden=true;$('tp-start').hidden=false;
+    var v=tpStored();$('tp-go').textContent=v>=TOTAL?'Revoir le tuto':v>1?'Reprendre le tuto · '+mmss(v):'Démarrer le tuto';
+  }
+  function tpStart(){
+    tpInit();$('tp-start').hidden=true;$('tp-film').hidden=false;
+    tpT=tpStored();if(tpT>=TOTAL)tpT=0;tpIdx=-1;tpPlay();
   }
   function tpTick(){
     var now=Date.now();tpT+=(now-tpLast)/1000;tpLast=now;
-    if(tpT>=TOTAL){tpT=TOTAL;tpPause();tpStore();tpDraw();tpHub();return}
+    if(tpT>=TOTAL){tpT=TOTAL;tpPause();tpStore();tpDraw();tpHub();clearTimeout(tpEnd);tpEnd=setTimeout(function(){if(!$('tp-film').hidden)tpShowStart()},2200);return}
     if(now-tpSave>1000){tpSave=now;tpStore()}
     tpDraw();
   }
-  function tpPlay(){
-    if(tpT>=TOTAL)tpT=0;
-    tpOn=true;tpLast=Date.now();clearInterval(tpTimer);tpTimer=setInterval(tpTick,100);tpDraw();
-  }
+  function tpPlay(){clearTimeout(tpEnd);if(tpT>=TOTAL)tpT=0;tpOn=true;tpLast=Date.now();clearInterval(tpTimer);tpTimer=setInterval(tpTick,100);tpDraw()}
   function tpPause(){if(tpOn){tpOn=false;clearInterval(tpTimer);tpStore();tpDraw();tpHub()}}
   window.starkyTuto={onSection:function(id){
-    if(id==='tutosb'){tpInit();tpT=tpStored();if(tpT>=TOTAL)tpT=0;tpIdx=-1;tpPlay()}
-    else{tpPause();if(id==='tutorial')tpHub()}
+    if(id==='tutosb'){tpShowStart()}
+    else{tpPause();clearTimeout(tpEnd);if(id==='tutorial')tpHub()}
   }};
-  $('tp-play').addEventListener('click',function(){tpOn?tpPause():tpPlay()});
+  $('tp-go').addEventListener('click',tpStart);
+  $('tp-close').addEventListener('click',tpShowStart);
   $('tp-restart').addEventListener('click',function(){tpT=0;tpIdx=-1;tpStore();tpPlay()});
+  $('tp-stage').addEventListener('click',function(e){if(e.target.closest('.sb-code'))return;tpOn?tpPause():tpPlay()});
   document.addEventListener('visibilitychange',function(){if(document.hidden)tpPause()});
   $('tp-open-sb').addEventListener('click',function(){showSection('tutosb')});
   $('tp-open-abo').addEventListener('click',function(){showSection('tutoabo')});
