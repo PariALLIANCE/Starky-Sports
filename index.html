@@ -1514,6 +1514,13 @@
         }
         .sb-slip-label{font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .sb-slip-cote{font:800 19px/1.1 'Bricolage Grotesque','DM Sans',sans-serif;font-variant-numeric:tabular-nums}
+        /* code coupon : pastille discrète, un toucher = copie ; "indisponible" en texte grisé */
+        .sb-code{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;max-width:100%;margin-top:2px;padding:3px 8px;border:0;border-radius:8px;font:700 10.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2px;color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent}
+        .sb-code span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .sb-code i{font-size:9.5px;flex:none}
+        .sb-code.done{color:var(--success);background:color-mix(in srgb,var(--success) 14%,transparent)}
+        .sb-modal-issue .sb-code{margin:6px 0 2px;padding:4px 10px;font-size:11.5px}
+        .sb-code.off{cursor:default;padding-left:0;font-family:inherit;font-weight:600;letter-spacing:0;color:var(--text-muted);background:none;opacity:.75}
         /* 3 options (ou carte étroite) : la ligne s'adapte en masquant le nom du bookmaker, la pastille reste */
         @container (max-width:420px){
             .sb-slips[data-n="3"] .sb-bk-name{display:none}
@@ -1703,6 +1710,36 @@ body{--solid:#FFFFFF;--solid2:#EEEEF8}body.bg-black{--solid:#16162E;--solid2:#0B
 .tlink{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--primary);text-decoration:underline;cursor:pointer}
 #terms-page{z-index:2147483000}.tm{text-align:left;max-height:100%}.tm h2{text-align:center}
 .tm-body{overflow:auto;max-height:52vh;padding-right:4px}.tm-body h3{margin:12px 0 3px;font-size:14px;color:var(--text)}.tm-body p{margin:0;font-size:13px;line-height:1.55;color:var(--text-muted)}
+.tp-hub{display:flex;flex-direction:column;gap:12px}
+.tp-hubcard{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border-radius:20px;border:1px solid var(--border);background:var(--solid);color:var(--text);text-align:left;font-family:inherit;cursor:pointer}
+.tp-hubic{width:46px;height:46px;flex:none;border-radius:14px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.tp-hubtx{flex:1;min-width:0}.tp-hubtx b{display:block;font-size:15px}.tp-hubtx small{display:block;margin-top:3px;font-size:12.5px;color:var(--text-muted)}
+.tp-back{border:0;background:none;color:var(--primary);font:700 13px 'DM Sans',sans-serif;padding:4px 2px 12px;cursor:pointer}
+.tp-demo{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;background:rgba(245,184,46,.2);color:#F5B82E}
+.tp-stage{position:relative}
+.tp-calc{margin-top:12px;padding:14px;border-radius:18px;border:1px solid var(--border);background:var(--solid)}
+.tp-calc-h{font-size:13px;font-weight:800;margin-bottom:10px;color:var(--text)}
+.tp-in{display:flex;align-items:baseline;gap:8px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--primary);color:var(--text-muted);font-size:13px}.tp-in b{flex:1;font-size:20px;color:var(--text)}
+.tp-res{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.tp-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--text-muted)}.tp-row b{color:var(--text);white-space:nowrap}
+.tp-gain{padding:10px 12px;border-radius:12px;background:rgba(31,168,85,.16);color:#1FA855;font-weight:800;font-size:13px;text-align:center}
+.tp-on{outline:2px solid var(--primary);outline-offset:3px;border-radius:14px;animation:tpPulse 1.4s ease-in-out infinite}
+@keyframes tpPulse{50%{box-shadow:0 0 0 7px var(--primary-glow)}}
+.tp-tap{animation:tpTap .7s ease-in-out infinite}@keyframes tpTap{50%{transform:scale(.93)}}
+.tp-cap{margin-top:14px;padding:14px;border-radius:18px;background:var(--solid);border:1px solid var(--border);min-height:116px}
+.tp-step{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--primary)}
+.tp-cap h3{margin:4px 0 6px;font-size:16px;color:var(--text)}.tp-cap p{margin:0;font-size:13.5px;line-height:1.55;color:var(--text-muted)}
+.tp-bar{height:6px;margin-top:12px;border-radius:6px;background:rgba(127,127,160,.2);overflow:hidden}.tp-fill{height:100%;width:0;background:var(--grad)}
+.tp-ctl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.tp-ctl button{border:0;border-radius:12px;padding:10px 16px;font:800 13px 'DM Sans',sans-serif;cursor:pointer;color:#fff;background:var(--grad)}
+.tp-ctl button.alt{background:var(--solid);color:var(--text);border:1px solid var(--border)}.tp-ctl span{margin-left:auto;font-size:12px;color:var(--text-muted)}
+.tp-scenes{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}.tp-scenes button{flex:none;border:1px solid var(--border);background:var(--solid);color:var(--text-muted);border-radius:20px;padding:7px 12px;font:700 12px 'DM Sans',sans-serif;cursor:pointer}.tp-scenes button.on{border-color:var(--primary);color:var(--primary)}
+.tpa-list{display:flex;flex-direction:column;gap:10px}
+.tpa-step{display:flex;gap:12px;padding:14px;border-radius:16px;background:var(--solid);border:1px solid var(--border)}
+.tpa-n{width:30px;height:30px;flex:none;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.tpa-step b{display:block;font-size:14px;color:var(--text)}.tpa-step p{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--text-muted)}
+.tpa-cta{width:100%;margin-top:14px;border:0;border-radius:16px;padding:15px;font:800 15px 'DM Sans',sans-serif;color:#fff;background:var(--grad);box-shadow:0 8px 22px var(--primary-glow);cursor:pointer}
+.ab-plans{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.7;color:var(--text);opacity:.9}
 </style>
 </head>
 <body>
@@ -1905,15 +1942,43 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
     <!-- TUTORIEL -->
     <div id="tutorial-section" class="section">
         <div class="scroll-section" style="padding:15px;">
-            <div class="tuto-sp">
-                <details open><summary>Créer un compte Starky AI</summary><p>Dans l’écran de connexion, ouvrez l’onglet Inscription, remplissez le formulaire, acceptez les conditions puis confirmez votre email si un lien vous est envoyé. Le même compte sert pour Starky Sports et Starky-ECO.</p></details>
-                <details><summary>Cadeau de bienvenue</summary><p>Un nouveau compte reçoit un abonnement Mensuel offert. Ouvrez la cloche (Notifications) et touchez « Activer » : les 30 jours démarrent à ce moment-là.</p></details>
-                <details><summary>Pronostics</summary><p>Consultez les pronostics du jour dans l’accueil. Les pronostics premium sont inclus dans toutes les formules payantes.</p></details>
-                <details><summary>SureBet et Pro</summary><p>SureBet est accessible à partir de la formule Hebdomadaire. Pro (combinés premium) est accessible à partir de la formule Mensuel. Si votre formule ne suffit pas, une page vous l’indique et vous renvoie vers les abonnements.</p></details>
-                <details><summary>S’abonner</summary><p>Le paiement ne se fait pas dans Starky Sports : ouvrez Starky-ECO › Services › Starky-Sports, choisissez une formule et payez avec votre solde. L’abonnement s’active ici automatiquement et votre badge apparaît dans Paramètres. Si un abonnement est déjà en cours, le nouveau démarre à sa fin.</p></details>
-                <details><summary>Notifications</summary><p>La cloche regroupe votre cadeau, vos paiements et les messages de l’équipe Starky Sports.</p></details>
-                <details><summary>Codes promo</summary><p>La section Secrets regroupe les codes promo des bookmakers : touchez un code pour le copier.</p></details>
+            <div class="tp-hub">
+                <button type="button" class="tp-hubcard" id="tp-open-sb"><span class="tp-hubic"><i class="fas fa-play"></i></span><span class="tp-hubtx"><b>SureBet</b><small id="tp-sb-state">Tutoriel animé · 1 min 26</small></span><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="tp-hubcard" id="tp-open-abo"><span class="tp-hubic"><i class="fas fa-crown"></i></span><span class="tp-hubtx"><b>Abonnement</b><small>Comment s’abonner, pas à pas</small></span><i class="fas fa-chevron-right"></i></button>
             </div>
+        </div>
+    </div>
+
+    <!-- TUTORIEL SUREBET -->
+    <div id="tutosb-section" class="section">
+        <div class="scroll-section" style="padding:15px;">
+            <button type="button" class="tp-back" data-go="tutorial"><i class="fas fa-arrow-left"></i> Tutoriel</button>
+            <span class="tp-demo">Exemple fictif · aucune vraie cote</span>
+            <div class="tp-stage">
+                <div id="tp-card"></div>
+                <div class="tp-calc" id="tp-calc" hidden>
+                    <div class="tp-calc-h">Calculateur de mise</div>
+                    <div class="tp-in"><span>Budget</span><b id="tp-budget">&nbsp;</b><span>XOF</span></div>
+                    <div class="tp-res" id="tp-res" hidden>
+                        <div class="tp-row"><span>Plus de 2,5 · 1xBet (2,00)</span><b>5 181 XOF</b></div>
+                        <div class="tp-row"><span>Moins de 2,5 · Betmomo (2,15)</span><b>4 819 XOF</b></div>
+                        <div class="tp-gain">Gain garanti ≈ 361 XOF (+3,62 %)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tp-cap"><div class="tp-step" id="tp-step"></div><h3 id="tp-title"></h3><p id="tp-txt"></p></div>
+            <div class="tp-bar"><div class="tp-fill" id="tp-fill"></div></div>
+            <div class="tp-ctl"><button type="button" id="tp-play">Pause</button><button type="button" class="alt" id="tp-restart">Recommencer</button><span id="tp-time">0:00 / 1:26</span></div>
+            <div class="tp-scenes" id="tp-scenes"></div>
+        </div>
+    </div>
+
+    <!-- TUTORIEL ABONNEMENT -->
+    <div id="tutoabo-section" class="section">
+        <div class="scroll-section" style="padding:15px;">
+            <button type="button" class="tp-back" data-go="tutorial"><i class="fas fa-arrow-left"></i> Tutoriel</button>
+            <div class="tpa-list"><div class="tpa-step"><span class="tpa-n">1</span><div><b>Choisissez votre formule</b><p>Ouvrez Paramètres › Abonnement et comparez les quatre formules : Journalier, Hebdomadaire, Mensuel et Annuel. Chaque formule débloque davantage d’options.</p></div></div><div class="tpa-step"><span class="tpa-n">2</span><div><b>Touchez le bouton de la formule</b><p>Le bouton « S’abonner dans Starky-ECO » ouvre automatiquement Chrome et vous envoie sur Starky-ECO. Le paiement ne se fait pas dans Starky Sports.</p></div></div><div class="tpa-step"><span class="tpa-n">3</span><div><b>Connectez-vous à Starky-ECO</b><p>Utilisez le même compte Starky AI que dans Starky Sports : même email, même mot de passe.</p></div></div><div class="tpa-step"><span class="tpa-n">4</span><div><b>Payez avec votre solde</b><p>Dans Starky-ECO, ouvrez Services › Starky-Sports, choisissez la formule et confirmez. Si votre solde est insuffisant, déposez d’abord de l’argent dans l’onglet Portefeuille (Orange Money, MTN MoMo ou Moov Money).</p></div></div><div class="tpa-step"><span class="tpa-n">5</span><div><b>Revenez dans Starky Sports</b><p>Votre abonnement est activé automatiquement. Dans Paramètres, un badge de couleur apparaît avec la date de fin de votre abonnement, et les sections débloquées s’ouvrent.</p></div></div><div class="tpa-step"><span class="tpa-n">6</span><div><b>Déjà abonné ?</b><p>Vous pouvez acheter à l’avance : le nouvel abonnement démarre à la fin de celui en cours, sans perdre de jours.</p></div></div></div>
+            <button type="button" class="tpa-cta" id="tpa-open"><i class="fas fa-external-link-alt"></i> Ouvrir Starky-ECO</button>
         </div>
     </div>
 
@@ -2084,6 +2149,10 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
                     <div class="page-subtitle">Pronostics sportifs avancés propulsés par l'IA</div>
                 </div>
                 <div class="content-block"><h2>Notre Mission</h2><p>Démocratiser l'accès aux analyses sportives avancées grâce à l'intelligence artificielle.</p></div>
+                <div class="content-block"><h2>Le fondateur</h2><p>Starky Sports a été fondé par <strong>Jonnhy Billions</strong>.</p></div>
+                <div class="content-block"><h2>Une application pilotée par une IA</h2><p>L’application est pilotée par une intelligence artificielle. Pour les SureBet, le modèle actuellement utilisé est <strong>Starky Core-Mini v1</strong>. Deux autres modèles arrivent bientôt.</p></div>
+                <div class="content-block"><h2>Qu’est-ce qu’un SureBet ?</h2><p>Un SureBet (ou pari sûr) apparaît quand les cotes de plusieurs bookmakers sur un même événement sont assez différentes pour que, en répartissant vos mises sur toutes les issues possibles, vous soyez gagnant quelle que soit l’issue. Exemple : un bookmaker propose 2,00 pour « plus de 2,5 buts » et un autre 2,15 pour « moins de 2,5 buts » : en misant les bonnes sommes sur les deux, vous gagnez un petit montant dans tous les cas. L’application repère ces écarts et affiche le profit en pourcentage.</p><p>Attention : les cotes changent vite. Vérifiez-les sur le site du bookmaker avant de miser : le gain n’est valable que si les cotes affichées sont toujours disponibles. Jouez de façon responsable.</p></div>
+                <div class="content-block"><h2>Les abonnements</h2><p>Sans abonnement, vous gardez l’accès de base. Un abonnement débloque des options avancées, payées avec votre solde Starky-ECO :</p><ul class="ab-plans"><li><strong>Journalier</strong> (<span data-price="daily">500</span> FCFA) : pronostics et pronostics premium.</li><li><strong>Hebdomadaire</strong> (<span data-price="weekly">3 000</span> FCFA) : le journalier + SureBet.</li><li><strong>Mensuel</strong> (<span data-price="monthly">10 000</span> FCFA) : l’hebdomadaire + combinés premium.</li><li><strong>Annuel</strong> (<span data-price="yearly">100 000</span> FCFA) : comme le mensuel, au meilleur prix.</li></ul></div>
                 <div class="content-block"><h2>Informations Techniques</h2><p><strong>Version :</strong> 4.2.1 · <strong>PWA</strong> compatible tous navigateurs modernes.</p><p>Application créée par <strong>Starky.Ai</strong></p><p><strong>© 2025 Starky Sports</strong> - Tous droits réservés.</p></div>
             </div>
         </div>
@@ -2256,6 +2325,8 @@ const SECTION_TITLES = {
     history      : 'Historique',
     secrets      : 'Secrets',
     tutorial     : 'Tutoriel',
+    tutosb       : 'Tutoriel SureBet',
+    tutoabo      : 'Tutoriel Abonnement',
     subscription : 'Abonnement',
     terms        : 'Conditions',
     about        : 'À propos'
@@ -3452,6 +3523,7 @@ function showSection(id) {
 
     currentSection = id;
     if (id === 'icegame' && window.SureBet) window.SureBet.onShow();
+    if (window.starkyTuto) window.starkyTuto.onSection(id);
 
     const backBtn     = document.getElementById('back-btn');
     const hTitle      = document.getElementById('header-title');
@@ -3577,7 +3649,7 @@ function setupListeners() {
     document.getElementById('menu-install-share').addEventListener('click', handleInstallShare);
     document.getElementById('menu-abonnement').addEventListener('click', () => showSection('subscription'));
     document.querySelectorAll('.plan-cta').forEach(btn => {
-        btn.addEventListener('click', () => { const u = (window.STARKY_CFG||{}).ECO_URL; showToast('Payez dans Starky-ECO › Services › Starky-Sports.', 'info', 4500); if (u) window.open(u, '_blank'); });
+        btn.addEventListener('click', () => { if (window.starkyOpenEco) window.starkyOpenEco(); });
     });
     document.getElementById('menu-secrets').addEventListener('click', () => showSection('secrets'));
     document.getElementById('menu-tuto').addEventListener('click', () => showSection('tutorial'));
@@ -4188,12 +4260,19 @@ function quand(s) {
     }
     return [date, time].filter(Boolean).join(' · ');
 }
+function couponHtml(i) {
+    const c = String(i.code_coupon || '').trim();
+    return c
+        ? `<button type="button" class="sb-code" data-code="${escapeHtml(c)}" title="Copier le code coupon"><i class="fas fa-ticket-alt"></i><span>${escapeHtml(c)}</span></button>`
+        : `<span class="sb-code off"><i class="fas fa-ticket-alt"></i><span>Code indisponible</span></span>`;
+}
 function card(s) {
     const iss = s.issues || [], n = Math.max(iss.length, 2);
     const slips = iss.map(i => `<div class="sb-slip">
         ${bookLogo(i.bookmaker)}
         <div class="sb-slip-label" title="${escapeHtml(i.label || i.key)}">${escapeHtml(i.label || i.key)}</div>
-        <div class="sb-slip-cote">${fmtCote(i.cote)}</div></div>`).join('');
+        <div class="sb-slip-cote">${fmtCote(i.cote)}</div>
+        ${couponHtml(i)}</div>`).join('');
     const market = [s.marche, s.period && s.period !== 'MATCH' ? s.period : ''].filter(Boolean).join(' · ');
     const league = [s.champ, s.country].filter(Boolean).join(' · ');
     const when = quand(s);
@@ -4315,6 +4394,7 @@ function lancerCalcul(s) {
         <div class="sb-modal-issue-book">${bookLogo(iss.bookmaker)}</div>
         <div class="sb-modal-issue-label">${escapeHtml(iss.label || iss.key)}</div>
         <div class="sb-modal-issue-cote">@ ${iss.cote.toFixed(3)}</div>
+        ${couponHtml(iss)}
         <div class="sb-modal-issue-mise">${r.mises[i].toLocaleString('fr-FR')} XOF</div>
         <div class="sb-modal-issue-gain">gain pari : ${Math.round(gainIssue).toLocaleString('fr-FR')} XOF</div>
         <div class="sb-modal-issue-total">
@@ -4377,6 +4457,14 @@ function escapeHtml(str) {
 }
 
 
+document.addEventListener('click', e => {
+    const b = e.target.closest('.sb-code[data-code]'); if (!b) return;
+    e.stopPropagation();
+    if (b.dataset.demo) { showToast('Exemple : le code serait copié ici.', 'info'); return; }
+    copyPromo(b.dataset.code);
+    const sp = b.querySelector('span'); b.classList.add('done'); sp.textContent = 'Copié ✓';
+    setTimeout(() => { sp.textContent = b.dataset.code; b.classList.remove('done'); }, 1400);
+});
 $('sb-content').addEventListener('click', e => {
     const b = e.target.closest('[data-sb]'); if (!b) return;
     const s = all.find(x => String(x.id) === b.dataset.sb); if (s) ouvrirModale(s);
@@ -4599,7 +4687,7 @@ refresh();
       var m=0,y=0;
       (r||[]).forEach(function(p){
         var b=document.querySelector('.plan-cta[data-plan="'+p.code+'"]'),c=b&&b.closest('.plan-card'),a=c&&c.querySelector('.plan-price-amount');
-        if(a)a.textContent=Number(p.price).toLocaleString('fr-FR');
+        if(a)a.textContent=Number(p.price).toLocaleString('fr-FR');document.querySelectorAll('[data-price="'+p.code+'"]').forEach(function(e){e.textContent=Number(p.price).toLocaleString('fr-FR')});
         if(p.code==='monthly')m=p.price;if(p.code==='yearly')y=p.price;
       });
       var s=document.querySelector('.plan-save');
@@ -4703,6 +4791,85 @@ refresh();
   $('open-terms').addEventListener('click',openTerms);
   $('tm-close').addEventListener('click',function(){$('terms-page').hidden=true});
   $('tm-ok').addEventListener('click',function(){$('su-terms').checked=true;$('terms-page').hidden=true});
+
+  /* ---------- ouverture de Starky-ECO dans Chrome ---------- */
+  window.starkyOpenEco=function(){
+    var u=C.ECO_URL;
+    if(!u){toast('Le lien Starky-ECO sera disponible bientôt.','info');return}
+    if(/Android/i.test(navigator.userAgent)){
+      try{var x=new URL(u);location.href='intent://'+x.host+x.pathname+x.search+x.hash+'#Intent;scheme='+x.protocol.replace(':','')+';package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end';return}catch(e){}
+    }
+    window.open(u,'_blank','noopener');
+  };
+  /* ---------- tutoriel SureBet : lecture animée, reprise là où on s'est arrêté ---------- */
+  var TPK='starky_tuto_sb',TOTAL=86,tpT=0,tpOn=false,tpTimer=null,tpLast=0,tpIdx=-1,tpSave=0,tpInited=false;
+  var SC=[
+    {t:0,n:'La carte',s:'.sb-card',h:'Une carte SureBet',x:'Voici une carte SureBet de l’application. Elle réunit un même match et deux cotes proposées par deux bookmakers différents.'},
+    {t:7,n:'Le match',s:'.sb-id',h:'Le match',x:'Ici, l’équipe A reçoit l’équipe B. Vous voyez le championnat, le sport et l’heure du match. Vérifiez toujours que le match n’a pas encore commencé.'},
+    {t:15,n:'Le profit',s:'.sb-pct',h:'Le profit garanti',x:'+3,62 % : c’est le gain assuré si vous répartissez bien vos mises sur les deux issues, quel que soit le résultat du match.'},
+    {t:24,n:'Les paris',s:'.sb-slips',h:'Les deux paris à placer',x:'Chaque ligne est un pari : un bookmaker, une issue, une cote. Ici : « Plus de 2,5 » chez 1xBet à 2,00 et « Moins de 2,5 » chez Betmomo à 2,15. Sous chaque pari, le code coupon : touchez-le pour le copier (1xBet et Bet360 ; indisponible chez Betmomo). Il faut placer les deux paris.'},
+    {t:34,n:'Le marché',s:'.sb-market',h:'Le marché',x:'Le marché indique le type de pari : ici, le total de buts du match. Les deux paris portent sur le même match et la même période : c’est ce qui rend le gain certain.'},
+    {t:42,n:'Calculer',s:'.sb-calc',h:'Calculer la mise',x:'Touchez « Calculer mise » pour savoir combien miser sur chaque pari.'},
+    {t:49,n:'Budget',s:'#tp-calc',h:'Votre budget',x:'Entrez votre budget total, par exemple 10 000 XOF.'},
+    {t:57,n:'Répartition',s:'#tp-res',h:'La répartition',x:'L’application répartit pour vous : 5 181 XOF sur « Plus de 2,5 » chez 1xBet et 4 819 XOF sur « Moins de 2,5 » chez Betmomo.'},
+    {t:66,n:'Résultat',s:'.tp-gain',h:'Le résultat',x:'S’il y a plus de 2,5 buts : 5 181 × 2,00 = 10 362 XOF. S’il y en a moins : 4 819 × 2,15 ≈ 10 361 XOF. Dans les deux cas, environ 361 XOF de gain pour 10 000 misés.'},
+    {t:77,n:'À retenir',s:'',h:'À retenir',x:'Placez les deux paris rapidement : les cotes changent vite. Vérifiez-les sur le site du bookmaker avant de valider. Jouez de façon responsable.'}];
+  function mmss(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+  function tpCardHtml(){
+    var bl=typeof bookLogo==='function'?bookLogo:function(b){return '<span>'+b+'</span>'},ct=typeof fmtCote==='function'?fmtCote:function(c){return Number(c).toFixed(2)};
+    var sp=typeof sportBadge==='function'?sportBadge({sport:'foot'}):'';
+    function slip(b,l,c,code){return '<div class="sb-slip">'+bl(b)+'<div class="sb-slip-label">'+l+'</div><div class="sb-slip-cote">'+ct(c)+'</div>'+(code?'<button type="button" class="sb-code" data-demo="1" data-code="'+code+'"><i class="fas fa-ticket-alt"></i><span>'+code+'</span></button>':'<span class="sb-code off"><i class="fas fa-ticket-alt"></i><span>Code indisponible</span></span>')+'</div>'}
+    return '<div class="sb-card"><div class="sb-top"><div class="sb-id"><div class="sb-match">Équipe A<span class="sb-vs">vs</span>Équipe B</div><div class="sb-league">'+sp+'Ligue exemple · Démo</div><div class="sb-when"><i class="fas fa-calendar-alt"></i>Aujourd’hui · 20:45</div></div><div class="sb-pct">+3.62%</div></div><div class="sb-slips" data-n="2" style="--n:2">'+slip('1xbet','Plus de 2.5',2,'1XDEMO24')+slip('betmomo','Moins de 2.5',2.15,'')+'</div><div class="sb-foot"><span class="sb-market">Total buts</span><button type="button" class="sb-calc"><i class="fas fa-calculator"></i><span>Calculer mise</span></button></div></div>';
+  }
+  function tpInit(){
+    if(tpInited)return;tpInited=true;
+    $('tp-card').innerHTML=tpCardHtml();
+    var w=$('tp-scenes');SC.forEach(function(s,i){var b=mk('button','',s.n);b.type='button';b.addEventListener('click',function(){tpT=s.t;tpIdx=-1;tpDraw();tpStore();if(!tpOn)tpPlay()});w.appendChild(b)});
+  }
+  function tpStore(){try{localStorage.setItem(TPK,String(tpT))}catch(e){}}
+  function tpStored(){var v=0;try{v=parseFloat(localStorage.getItem(TPK)||'0')||0}catch(e){}return v}
+  function tpHub(){
+    var v=tpStored(),el=$('tp-sb-state');if(!el)return;
+    el.textContent=v>=TOTAL?'Terminé · revoir le tutoriel':v>1?'Reprendre à '+mmss(v)+' · '+mmss(TOTAL)+' au total':'Tutoriel animé · 1 min 26';
+  }
+  function tpDraw(){
+    var i=0;SC.forEach(function(s,k){if(tpT>=s.t)i=k});
+    document.querySelectorAll('#tutosb-section .tp-on,#tutosb-section .tp-tap').forEach(function(e){e.classList.remove('tp-on','tp-tap')});
+    var sc=SC[i];
+    if(sc.s){var t=document.querySelector('#tutosb-section '+sc.s);if(t){t.classList.add('tp-on');if(sc.s==='.sb-calc')t.classList.add('tp-tap')}}
+    if(i!==tpIdx){tpIdx=i;$('tp-step').textContent='Étape '+(i+1)+' sur '+SC.length;$('tp-title').textContent=sc.h;$('tp-txt').textContent=sc.x;
+      document.querySelectorAll('#tp-scenes button').forEach(function(b,k){b.classList.toggle('on',k===i)})}
+    $('tp-calc').hidden=tpT<49;
+    var ch=tpT<50?0:Math.min(5,Math.floor((tpT-50)/0.6)+1);
+    $('tp-budget').textContent=ch?(['1','10','100','1 000','10 000'][ch-1]||'10 000'):'\u00a0';
+    $('tp-res').hidden=tpT<57;
+    $('tp-fill').style.width=Math.min(100,tpT/TOTAL*100)+'%';
+    $('tp-time').textContent=mmss(tpT)+' / '+mmss(TOTAL);
+    $('tp-play').textContent=tpOn?'Pause':(tpT>=TOTAL?'Revoir':'Lecture');
+  }
+  function tpTick(){
+    var now=Date.now();tpT+=(now-tpLast)/1000;tpLast=now;
+    if(tpT>=TOTAL){tpT=TOTAL;tpPause();tpStore();tpDraw();tpHub();return}
+    if(now-tpSave>1000){tpSave=now;tpStore()}
+    tpDraw();
+  }
+  function tpPlay(){
+    if(tpT>=TOTAL)tpT=0;
+    tpOn=true;tpLast=Date.now();clearInterval(tpTimer);tpTimer=setInterval(tpTick,100);tpDraw();
+  }
+  function tpPause(){if(tpOn){tpOn=false;clearInterval(tpTimer);tpStore();tpDraw();tpHub()}}
+  window.starkyTuto={onSection:function(id){
+    if(id==='tutosb'){tpInit();tpT=tpStored();if(tpT>=TOTAL)tpT=0;tpIdx=-1;tpPlay()}
+    else{tpPause();if(id==='tutorial')tpHub()}
+  }};
+  $('tp-play').addEventListener('click',function(){tpOn?tpPause():tpPlay()});
+  $('tp-restart').addEventListener('click',function(){tpT=0;tpIdx=-1;tpStore();tpPlay()});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)tpPause()});
+  $('tp-open-sb').addEventListener('click',function(){showSection('tutosb')});
+  $('tp-open-abo').addEventListener('click',function(){showSection('tutoabo')});
+  $('tpa-open').addEventListener('click',function(){window.starkyOpenEco()});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-go]');if(b)showSection(b.dataset.go)});
+  tpHub();
   /* session */
   var err=$('auth-err'),btn=$('auth-google-btn'),mode='in';
   function msg(t,good){err.textContent=t||'';err.className=good?'ok':''}
