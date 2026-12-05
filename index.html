@@ -1755,6 +1755,15 @@ body{--solid:#FFFFFF;--solid2:#EEEEF8}body.bg-black{--solid:#16162E;--solid2:#0B
 .tpa-step b{display:block;font-size:14px;color:var(--text)}.tpa-step p{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--text-muted)}
 .tpa-cta{width:100%;margin-top:14px;border:0;border-radius:16px;padding:15px;font:800 15px 'DM Sans',sans-serif;color:#fff;background:var(--grad);box-shadow:0 8px 22px var(--primary-glow);cursor:pointer}
 .ab-plans{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.7;color:var(--text);opacity:.9}
+/* ===== iPhone à encoche / Dynamic Island : zones sûres (barre d'état en haut, barre d'accueil en bas) ===== */
+body{top:0;right:0;bottom:0;left:0;width:auto;height:auto}   /* au lieu de 100vh, trop haut sur iOS : l'interface n'est plus décalée */
+.header{box-sizing:border-box;height:calc(56px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.search-bar{top:calc(56px + env(safe-area-inset-top,0px))}
+#main-content{top:calc(56px + env(safe-area-inset-top,0px))}
+.detail-header{padding-top:env(safe-area-inset-top,0px)}
+.side-menu{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.toast{top:calc(76px + env(safe-area-inset-top,0px))}
+.paywall{padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
