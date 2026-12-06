@@ -1764,6 +1764,25 @@ body{top:0;right:0;bottom:0;left:0;width:auto;height:auto}   /* au lieu de 100vh
 .side-menu{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .toast{top:calc(76px + env(safe-area-inset-top,0px))}
 .paywall{padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
+.ax-promo{display:flex;gap:10px;margin:2px 0 12px;padding:11px 12px;border-radius:14px;background:rgba(245,184,46,.14);border:1px solid rgba(245,184,46,.45);color:var(--text);font-size:12.5px;line-height:1.5}
+.ax-promo i{color:#F5B82E;margin-top:3px}.ax-promo p{margin:0}.ax-promo b{display:block;font-size:13px}
+.ax-in select{flex:1;min-width:0;border:0;outline:0;background:none;padding:13px 0;color:var(--text);font:600 15px 'DM Sans',sans-serif}
+.ax-note{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:var(--text-muted)}
+#menu-giftadm[hidden]{display:none}
+.gf-search{width:100%;margin-bottom:12px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--border);background:var(--solid2);color:var(--text);font:600 15px 'DM Sans',sans-serif;-webkit-user-select:text;user-select:text;outline:0}
+.gf-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.gf-row{padding:12px 14px;border-radius:16px;background:var(--solid);border:1px solid var(--border)}
+.gf-top{display:flex;align-items:center;gap:10px}
+.gf-av{width:36px;height:36px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.gf-tx{flex:1;min-width:0}.gf-tx b,.gf-tx small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gf-tx b{font-size:14px;color:var(--text)}.gf-tx small{font-size:11.5px;color:var(--text-muted)}
+.gf-chip{flex:none;font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;background:rgba(127,127,160,.18);color:var(--text-muted)}.gf-chip.on{background:rgba(31,168,85,.18);color:#1FA855}.gf-chip.bl{background:rgba(255,77,109,.18);color:#ff4d6d}
+.gf-act{display:flex;gap:8px;margin-top:10px}
+.gf-act select{flex:1;min-width:0;padding:10px;border-radius:12px;border:1.5px solid var(--border);background:var(--solid2);color:var(--text);font:700 13px 'DM Sans',sans-serif}
+.gf-act button{border:0;border-radius:12px;padding:10px 16px;font:800 13px 'DM Sans',sans-serif;color:#fff;background:var(--grad);cursor:pointer}.gf-act button.alt{background:#c0392b}
+/* barre de navigation : elle se prolonge jusque sous la barre d'accueil de l'iPhone */
+.bottom-nav{bottom:0;height:var(--dock);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bottom-nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:80px;background:var(--nav-bg)}
+.tp-voice-msg{margin:0;padding:12px 14px;border-radius:14px;background:rgba(255,77,109,.14);border:1px solid rgba(255,77,109,.4);color:var(--text);font-size:13px;line-height:1.5;text-align:center}.tp-voice-msg[hidden]{display:none}.tp-go:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -1842,7 +1861,7 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
 </div>
 
 <!-- AUTHENTIFICATION OBLIGATOIRE (overlay Google) -->
-<div id="auth-overlay"><div class="ax"><div class="ax-hero"><div class="ax-mark">Starky AI<small>Sports · un seul compte pour tous vos services</small></div></div><div class="ax-sheet"><div class="ax-tabs" role="tablist"><button type="button" id="tab-in" class="on" role="tab">Connexion</button><button type="button" id="tab-up" role="tab">Inscription</button></div><form id="form-in" novalidate><h2 class="ax-title">Content de vous revoir</h2><p class="ax-sub">Connectez-vous avec votre compte Starky AI.</p><div class="ax-f"><label for="auth-email">Adresse email</label><div class="ax-in"><input id="auth-email" type="email" placeholder="vous@exemple.com" autocomplete="email" autocapitalize="none"></div></div><div class="ax-f"><label for="auth-pw">Mot de passe</label><div class="ax-in"><input id="auth-pw" type="password" placeholder="Votre mot de passe" autocomplete="current-password"><button type="button" class="ax-eye" data-eye="auth-pw" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div></form><form id="form-up" novalidate hidden><h2 class="ax-title">Créer un compte</h2><p class="ax-sub">Un compte Starky AI donne accès à tous nos services.</p><div class="ax-f"><label for="su-name">Nom et prénom</label><div class="ax-in"><input id="su-name" type="text" placeholder="Ex. Kouamé Aka" autocomplete="name"></div></div><div class="ax-f"><label for="su-email">Adresse email</label><div class="ax-in"><input id="su-email" type="email" placeholder="vous@exemple.com" autocomplete="email" autocapitalize="none"></div></div><div class="ax-f"><label for="su-phone">Numéro de téléphone</label><div class="ax-in"><span class="ax-pre">+225</span><input id="su-phone" type="tel" placeholder="0712345678" autocomplete="tel-national" inputmode="numeric" maxlength="10"></div></div><div class="ax-f"><label for="su-pw">Mot de passe</label><div class="ax-in"><input id="su-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="su-pw" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="ax-f"><label for="su-pw2">Confirmer le mot de passe</label><div class="ax-in"><input id="su-pw2" type="password" placeholder="Retapez le mot de passe" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="su-pw2" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><label class="ax-terms"><input type="checkbox" id="su-terms"><span>J’accepte les <button type="button" class="tlink" id="open-terms">conditions d’utilisation</button> de Starky Sports.</span></label><p class="ax-foot" style="margin:0 0 12px;text-align:left">Le cadeau de bienvenue n’est offert qu’une seule fois par personne. Si vous supprimez votre compte puis en recréez un, vous pourrez vous réinscrire, mais sans le cadeau.</p></form><p id="auth-err" role="alert"></p><button id="auth-google-btn" class="ax-go" type="button"><span id="auth-google-btn-label">Se connecter</span></button><p class="ax-foot">Mot de passe oublié ? La réinitialisation sera bientôt disponible.</p></div></div></div>
+<div id="auth-overlay"><div class="ax"><div class="ax-hero"><div class="ax-mark">Starky AI<small>Sports · un seul compte pour tous vos services</small></div></div><div class="ax-sheet"><div class="ax-tabs" role="tablist"><button type="button" id="tab-in" class="on" role="tab">Connexion</button><button type="button" id="tab-up" role="tab">Inscription</button></div><form id="form-in" novalidate><h2 class="ax-title">Content de vous revoir</h2><p class="ax-sub">Connectez-vous avec votre compte Starky AI.</p><div class="ax-f"><label for="auth-email">Adresse email</label><div class="ax-in"><input id="auth-email" type="email" placeholder="vous@exemple.com" autocomplete="email" autocapitalize="none"></div></div><div class="ax-f"><label for="auth-pw">Mot de passe</label><div class="ax-in"><input id="auth-pw" type="password" placeholder="Votre mot de passe" autocomplete="current-password"><button type="button" class="ax-eye" data-eye="auth-pw" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div></form><form id="form-up" novalidate hidden><h2 class="ax-title">Créer un compte</h2><p class="ax-sub">Un compte Starky AI donne accès à tous nos services.</p><div class="ax-f"><label for="su-name">Nom et prénom</label><div class="ax-in"><input id="su-name" type="text" placeholder="Ex. Kouamé Aka" autocomplete="name"></div></div><div class="ax-f"><label for="su-email">Adresse email</label><div class="ax-in"><input id="su-email" type="email" placeholder="vous@exemple.com" autocomplete="email" autocapitalize="none"></div></div><div class="ax-f"><label for="su-phone">Numéro de téléphone</label><div class="ax-in"><span class="ax-pre">+225</span><input id="su-phone" type="tel" placeholder="0712345678" autocomplete="tel-national" inputmode="numeric" maxlength="10"></div></div><div class="ax-f"><label for="su-pw">Mot de passe</label><div class="ax-in"><input id="su-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="su-pw" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="ax-f"><label for="su-pw2">Confirmer le mot de passe</label><div class="ax-in"><input id="su-pw2" type="password" placeholder="Retapez le mot de passe" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="su-pw2" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="ax-promo"><i class="fas fa-ticket-alt"></i><p><b>Usage des codes promo</b>Pour profiter pleinement des SureBet, inscrivez-vous chez les bookmakers partenaires (1xBet, Bet360…) avec nos codes promo, disponibles dans la section Secrets de l’application.</p></div><label class="ax-terms"><input type="checkbox" id="su-terms"><span>J’accepte les <button type="button" class="tlink" id="open-terms">conditions d’utilisation</button> de Starky Sports et j’ai pris connaissance de l’usage des codes promo.</span></label><p class="ax-foot" style="margin:0 0 12px;text-align:left">Le cadeau de bienvenue n’est offert qu’une seule fois par personne. Si vous supprimez votre compte puis en recréez un, vous pourrez vous réinscrire, mais sans le cadeau.</p></form><form id="form-rs" novalidate hidden><h2 class="ax-title">Mot de passe oublié</h2><p class="ax-note">Renseignez les informations de votre compte. Si elles concordent, vous pourrez choisir un nouveau mot de passe. <b>Après 5 essais incorrects, le compte est bloqué définitivement.</b></p><div class="ax-f"><label for="rs-email">Adresse email</label><div class="ax-in"><input id="rs-email" type="email" placeholder="vous@exemple.com" autocomplete="email" autocapitalize="none"></div></div><div class="ax-f"><label for="rs-phone">Numéro de téléphone de l’inscription</label><div class="ax-in"><span class="ax-pre">+225</span><input id="rs-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="0712345678" autocomplete="tel-national"></div></div><div class="ax-f"><label for="rs-sub">Avez-vous un abonnement actif ?</label><div class="ax-in"><select id="rs-sub"><option value="">Choisir…</option><option value="no">Non</option><option value="yes">Oui</option></select></div></div><div class="ax-f"><label for="rs-pw">Nouveau mot de passe</label><div class="ax-in"><input id="rs-pw" type="password" placeholder="8 caractères minimum" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="rs-pw" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="ax-f"><label for="rs-pw2">Confirmer le mot de passe</label><div class="ax-in"><input id="rs-pw2" type="password" placeholder="Retapez le mot de passe" autocomplete="new-password"><button type="button" class="ax-eye" data-eye="rs-pw2" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><p class="ax-foot" style="margin:0 0 10px"><button type="button" class="tlink" id="rs-back">Retour à la connexion</button></p></form><p id="auth-err" role="alert"></p><button id="auth-google-btn" class="ax-go" type="button"><span id="auth-google-btn-label">Se connecter</span></button><p class="ax-foot"><button type="button" class="tlink" id="open-reset">Mot de passe oublié ?</button></p></div></div></div>
 
 <div id="paywall" class="paywall" hidden role="dialog" aria-modal="true" aria-labelledby="pw-title"><div class="pw-card"><div class="pw-ico"><i class="fas fa-lock"></i></div><h2 id="pw-title"></h2><p id="pw-msg"></p><button type="button" class="pw-btn main" id="pw-go">Voir les abonnements</button><button type="button" class="pw-btn" id="pw-back">Plus tard</button></div></div>
 <div id="terms-page" class="paywall" hidden role="dialog" aria-modal="true" aria-labelledby="tm-h"><div class="pw-card tm"><h2 id="tm-h">Conditions d’utilisation</h2><div class="tm-body" id="tm-body"></div><button type="button" class="pw-btn main" id="tm-ok">J’accepte</button><button type="button" class="pw-btn" id="tm-close">Fermer</button></div></div>
@@ -1963,11 +1982,20 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
         </div>
     </div>
 
+    <!-- CADEAUX (admin) -->
+    <div id="giftadm-section" class="section">
+        <div class="scroll-section" style="padding:15px;">
+            <button type="button" class="tp-back" data-go="interface"><i class="fas fa-arrow-left"></i> Paramètres</button>
+            <input id="gf-q" class="gf-search" type="search" placeholder="Rechercher (nom, email, numéro)">
+            <ul class="gf-list" id="gf-list"></ul>
+        </div>
+    </div>
+
     <!-- TUTORIEL -->
     <div id="tutorial-section" class="section">
         <div class="scroll-section" style="padding:15px;">
             <div class="tp-hub">
-                <button type="button" class="tp-hubcard" id="tp-open-sb"><span class="tp-hubic"><i class="fas fa-play"></i></span><span class="tp-hubtx"><b>SureBet</b><small id="tp-sb-state">Tutoriel animé · 1 min 30</small></span><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="tp-hubcard" id="tp-open-sb"><span class="tp-hubic"><i class="fas fa-play"></i></span><span class="tp-hubtx"><b>SureBet</b><small id="tp-sb-state">Mini film parlé · environ 2 min 30</small></span><i class="fas fa-chevron-right"></i></button>
                 <button type="button" class="tp-hubcard" id="tp-open-abo"><span class="tp-hubic"><i class="fas fa-crown"></i></span><span class="tp-hubtx"><b>Abonnement</b><small>Comment s’abonner, pas à pas</small></span><i class="fas fa-chevron-right"></i></button>
             </div>
         </div>
@@ -1978,20 +2006,21 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
         <div class="scroll-section" style="padding:15px;">
             <button type="button" class="tp-back" data-go="tutorial"><i class="fas fa-arrow-left"></i> Tutoriel</button>
             <div class="tp-start" id="tp-start">
-                <div class="tp-poster"><span class="tp-poster-ic"><i class="fas fa-play"></i></span><h2>Tutoriel SureBet</h2><p>Mini film · 1 min 30<br>Exemple fictif, aucune vraie cote</p></div>
+                <div class="tp-poster"><span class="tp-poster-ic"><i class="fas fa-volume-up"></i></span><h2>Tutoriel SureBet</h2><p>Mini film parlé · environ 2 min 30<br>Pour tout comprendre, même sans connaître les paris<br>🔊 Activez le son de votre téléphone</p></div>
+                <p class="tp-voice-msg" id="tp-voice-msg" hidden></p>
                 <button type="button" class="tp-go" id="tp-go">Démarrer le tuto</button>
             </div>
             <div class="tp-film" id="tp-film" hidden>
-                <div class="tp-topbar"><span class="tp-rec"><i></i>Tuto en cours</span><span id="tp-time">0:00 / 1:30</span><button type="button" id="tp-restart" aria-label="Recommencer"><i class="fas fa-redo"></i></button><button type="button" id="tp-close" aria-label="Fermer le tuto"><i class="fas fa-times"></i></button></div>
+                <div class="tp-topbar"><span class="tp-rec"><i></i>Tuto en cours</span><span id="tp-time">Étape 1 sur 13</span><button type="button" id="tp-restart" aria-label="Recommencer"><i class="fas fa-redo"></i></button><button type="button" id="tp-close" aria-label="Fermer le tuto"><i class="fas fa-times"></i></button></div>
                 <div class="tp-stage" id="tp-stage" role="button" tabindex="0" aria-label="Pause ou lecture">
                     <div id="tp-card"></div>
                     <div class="tp-calc" id="tp-calc" hidden>
                         <div class="tp-calc-h">Calculateur de mise</div>
                         <div class="tp-in"><span>Budget</span><b id="tp-budget">&nbsp;</b><span>XOF</span></div>
                         <div class="tp-res" id="tp-res" hidden>
-                            <div class="tp-row"><span>Plus de 2,5 · 1xBet (2,00)</span><b>5 181 XOF</b></div>
-                            <div class="tp-row"><span>Moins de 2,5 · Betmomo (2,15)</span><b>4 819 XOF</b></div>
-                            <div class="tp-gain">Gain garanti ≈ 361 XOF (+3,62 %)</div>
+                            <div class="tp-row"><span>Plus de 2,5 · 1xBet (2,00)</span><b>25 904 XOF</b></div>
+                            <div class="tp-row"><span>Moins de 2,5 · Betmomo (2,15)</span><b>24 096 XOF</b></div>
+                            <div class="tp-gain">Gain garanti ≈ 1 806 XOF (+3,61 %)</div>
                         </div>
                     </div>
                     <div class="tp-paused" id="tp-paused" hidden><i class="fas fa-play"></i><span>En pause · touchez pour reprendre</span></div>
@@ -2069,6 +2098,11 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
                     <div class="side-item" id="menu-secrets">
                         <div class="side-item-icon"><i class="fas fa-lock"></i></div>
                         <div class="side-item-info"><div class="side-item-text">Secrets</div><div class="side-item-desc">Codes promo &amp; avantages</div></div>
+                        <i class="fas fa-chevron-right side-item-arrow"></i>
+                    </div>
+                    <div class="side-item" id="menu-giftadm" hidden>
+                        <div class="side-item-icon"><i class="fas fa-gift"></i></div>
+                        <div class="side-item-info"><div class="side-item-text">Cadeaux</div><div class="side-item-desc">Offrir un abonnement (admin)</div></div>
                         <i class="fas fa-chevron-right side-item-arrow"></i>
                     </div>
                     <div class="side-item" id="menu-tuto">
@@ -2356,6 +2390,7 @@ const SECTION_TITLES = {
     tutorial     : 'Tutoriel',
     tutosb       : 'Tutoriel SureBet',
     tutoabo      : 'Tutoriel Abonnement',
+    giftadm      : 'Cadeaux',
     subscription : 'Abonnement',
     terms        : 'Conditions',
     about        : 'À propos'
@@ -4680,7 +4715,7 @@ refresh();
   var SK='starky_session',sess=null,A=window.starkyAccess={active:false},gen=0,t0=Date.now(),pend='';
   var MIN=(window.getActiveTheme&&getActiveTheme().id!=='defaut')?4800:3300;
   var PN={daily:'Journalier',weekly:'Hebdomadaire',monthly:'Mensuel',yearly:'Annuel'};
-  var ER={invalid_credentials:'Email ou mot de passe incorrect.',email_not_confirmed:'Confirmez d’abord votre email (lien reçu par mail).',user_already_exists:'Un compte existe déjà avec cet email.',weak_password:'Mot de passe trop faible.',over_email_send_rate_limit:'Trop de tentatives, réessayez dans quelques minutes.'};
+  var ER={invalid_credentials:'Email ou mot de passe incorrect.',email_not_confirmed:'Confirmez d’abord votre email (lien reçu par mail).',user_already_exists:'Un compte existe déjà avec cet email.',weak_password:'Mot de passe trop faible.',user_banned:'Ce compte est bloqué.',over_email_send_rate_limit:'Trop de tentatives, réessayez dans quelques minutes.'};
   var $=function(i){return document.getElementById(i)};
   try{sess=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
   function save(v){sess=v;try{v?localStorage.setItem(SK,JSON.stringify(v)):localStorage.removeItem(SK)}catch(e){}}
@@ -4711,7 +4746,7 @@ refresh();
 
   /* badge (Paramètres uniquement) : jaune = journalier/hebdo, vert = mensuel/annuel, bleu = admin */
   function paint(){
-    var ok=on(),pb=$('account-plan-badge'),ss=$('sub-status'),ea=$('ev-admin');if(ea)ea.hidden=!adm();
+    var ok=on(),pb=$('account-plan-badge'),ss=$('sub-status'),ea=$('ev-admin'),ge=$('menu-giftadm');if(ea)ea.hidden=!adm();if(ge)ge.hidden=!adm();
     if(pb){
       pb.className='account-plan-badge'+(ok?' seal-on':'');pb.textContent='';
       if(ok){
@@ -4777,7 +4812,7 @@ refresh();
     var ul=$('ev-list');if(!ul)return;ul.textContent='';
     evs.g.forEach(function(g){
       var c=mk('li','ev-card gift'),ic=mk('div','ev-ic'),t=mk('div','ev-t');ic.innerHTML='<i class="fas fa-gift"></i>';
-      t.append(mk('b','','🎁 Cadeau de bienvenue'),mk('p','','Un abonnement '+(PN[g.plan]||g.plan)+' ('+g.days+' jours) vous est offert. Il démarre dès que vous touchez Activer.'));
+      t.append(mk('b','',g.kind==='welcome'?'🎁 Cadeau de bienvenue':'🎁 Cadeau de Starky'),mk('p','','Un abonnement '+(PN[g.plan]||g.plan)+' ('+g.days+' jours) vous est offert. Il démarre dès que vous touchez Activer.'));
       if(g.claimed_at)t.append(mk('small','','Activé le '+fdt(g.claimed_at)));
       else{var b=mk('button','ev-act','Activer');b.type='button';b.addEventListener('click',function(){activate(g,b)});t.append(b)}
       c.append(ic,t);ul.appendChild(c);
@@ -4793,7 +4828,7 @@ refresh();
   function loadEvents(){
     var g=gen;
     return token().then(function(t){return Promise.all([
-      api('/rest/v1/gifts?select=id,plan,days,created_at,claimed_at&order=created_at.desc',{tok:t}).catch(function(){return[]}),
+      api('/rest/v1/gifts?select=id,plan,days,kind,created_at,claimed_at&order=created_at.desc',{tok:t}).catch(function(){return[]}),
       api('/rest/v1/sports_messages?select=id,title,body,created_at,expires_at&order=created_at.desc&limit=50',{tok:t}).catch(function(){return[]}),
       api('/rest/v1/user_notifs?select=id,title,body,created_at&order=created_at.desc&limit=50',{tok:t}).catch(function(){return[]})])})
     .then(function(r){
@@ -4829,7 +4864,7 @@ refresh();
     if(need&&!(on()&&A[need])){showSection('forecasts');window.starkyGate(cs)}
   }
 
-  var DOCS={"t": [["Objet", "Starky AI propose un compte unique donnant accès à ses services : Starky-ECO (portefeuille) et Starky Sports (pronostics et contenus)."], ["Compte", "Vous fournissez des informations exactes et vous êtes responsable de la confidentialité de votre mot de passe et des opérations faites avec votre compte. Le service est réservé aux personnes majeures selon la loi de leur pays."], ["Paiements", "Les dépôts et retraits passent par les opérateurs de mobile money (Orange, MTN, Moov) avec le numéro enregistré dans votre profil. Votre solde est exprimé en FCFA. Les frais éventuels des opérateurs restent à votre charge."], ["Abonnements", "Un abonnement Starky Sports donne accès aux options de sa formule pendant sa durée. Il est payé avec le solde du portefeuille et prend fin à la date indiquée. Un abonnement déjà payé n’est pas remboursable, sauf erreur de notre part."], ["Cadeau de bienvenue", "Le cadeau de bienvenue est offert une seule fois par personne, sans contrepartie. Il peut être retiré en cas de fraude."], ["Pronostics", "Les pronostics et analyses sont donnés à titre indicatif, sans garantie de gain. Les jeux d’argent comportent des risques : jouez de façon responsable et uniquement si vous êtes majeur."], ["Comportement", "La fraude, l’usage abusif du service ou la création de comptes pour obtenir plusieurs cadeaux peuvent entraîner la suspension du compte."], ["Suppression et évolution", "Vous pouvez supprimer votre compte à tout moment, à condition que votre solde soit à 0. L’historique des transactions est conservé pour la traçabilité. Ces conditions peuvent évoluer ; vous en serez informé dans l’application."]], "p": [["Données collectées", "Nom, adresse email, numéro de téléphone, historique des transactions et d’abonnement."], ["Utilisation", "Ces données servent uniquement à faire fonctionner vos comptes, vos paiements et vos abonnements, et à vous envoyer des notifications du service."], ["Partage", "Elles sont traitées par nos prestataires techniques (hébergement, opérateurs de paiement) dans la mesure nécessaire au service."], ["Vos choix", "Vous pouvez modifier vos informations dans Profil et supprimer votre compte depuis l’application."]]};
+  var DOCS={"t": [["Objet", "Starky AI propose un compte unique donnant accès à ses services : Starky-ECO (portefeuille) et Starky Sports (pronostics et contenus)."], ["Compte", "Vous fournissez des informations exactes et vous êtes responsable de la confidentialité de votre mot de passe et des opérations faites avec votre compte. Le service est réservé aux personnes majeures selon la loi de leur pays."], ["Paiements", "Les dépôts et retraits passent par les opérateurs de mobile money (Orange, MTN, Moov) avec le numéro enregistré dans votre profil. Votre solde est exprimé en FCFA. Les frais éventuels des opérateurs restent à votre charge."], ["Abonnements", "Un abonnement Starky Sports donne accès aux options de sa formule pendant sa durée. Il est payé avec le solde du portefeuille et prend fin à la date indiquée. Un abonnement déjà payé n’est pas remboursable, sauf erreur de notre part."], ["Cadeau de bienvenue", "Le cadeau de bienvenue est offert une seule fois par personne, sans contrepartie. Il peut être retiré en cas de fraude."], ["Pronostics", "Les pronostics et analyses sont donnés à titre indicatif, sans garantie de gain. Les jeux d’argent comportent des risques : jouez de façon responsable et uniquement si vous êtes majeur."], ["Codes promo", "Starky Sports propose des codes promo partenaires (section Secrets). Nous vous recommandons de les utiliser lors de votre inscription chez les bookmakers partenaires afin de profiter pleinement des SureBet. Ces bookmakers sont des sociétés indépendantes de Starky AI."], ["Comportement", "La fraude, l’usage abusif du service ou la création de comptes pour obtenir plusieurs cadeaux peuvent entraîner la suspension du compte."], ["Suppression et évolution", "Vous pouvez supprimer votre compte à tout moment, à condition que votre solde soit à 0. L’historique des transactions est conservé pour la traçabilité. Ces conditions peuvent évoluer ; vous en serez informé dans l’application."]], "p": [["Données collectées", "Nom, adresse email, numéro de téléphone, historique des transactions et d’abonnement."], ["Utilisation", "Ces données servent uniquement à faire fonctionner vos comptes, vos paiements et vos abonnements, et à vous envoyer des notifications du service."], ["Partage", "Elles sont traitées par nos prestataires techniques (hébergement, opérateurs de paiement) dans la mesure nécessaire au service."], ["Vos choix", "Vous pouvez modifier vos informations dans Profil et supprimer votre compte depuis l’application."]]};
   function openTerms(){var b=$('tm-body');b.textContent='';DOCS.t.forEach(function(x,i){b.append(mk('h3','',(i+1)+'. '+x[0]),mk('p','',x[1]))});
     b.append(mk('h3','','Confidentialité'));DOCS.p.forEach(function(x){b.append(mk('p','',x[0]+' : '+x[1]))});$('terms-page').hidden=false}
   $('open-terms').addEventListener('click',openTerms);
@@ -4845,80 +4880,147 @@ refresh();
     }
     window.open(u,'_blank','noopener');
   };
-  /* ---------- tutoriel SureBet : mini film (bouton unique, projecteur sur l'élément expliqué) ---------- */
-  var TPK='starky_tuto_sb',TOTAL=90,tpT=0,tpOn=false,tpTimer=null,tpLast=0,tpIdx=-1,tpSave=0,tpInited=false,tpEnd=null;
+  /* ---------- tutoriel SureBet : mini film PARLÉ (ne démarre jamais sans voix) ---------- */
+  var TPK='starky_tuto_sb2',tpIdx=0,tpOn=false,tpTok=0,tpInited=false,tpVoice=null,tpTyping=[],tpEnd=null;
   var SC=[
-    {t:0,k:[],h:'Une carte SureBet',x:'Voici une carte SureBet de l’application. Elle réunit un même match et deux cotes proposées par deux bookmakers différents.'},
-    {t:7,k:['.sb-id'],h:'Le match',x:'Ici, l’équipe A reçoit l’équipe B, avec le championnat et l’heure du match. Touchez le nom d’une équipe pour la copier : chaque équipe se copie séparément, pratique pour la retrouver chez le bookmaker. Vérifiez que le match n’a pas commencé.'},
-    {t:19,k:['.sb-pct'],h:'Le profit garanti',x:'+3,62 % : c’est le gain assuré si vous répartissez bien vos mises sur les deux issues, quel que soit le résultat du match.'},
-    {t:28,k:['.sb-slips'],h:'Les deux paris à placer',x:'Chaque colonne est un pari : un bookmaker, une issue, une cote. Ici : « Plus de 2,5 » chez 1xBet à 2,00 et « Moins de 2,5 » chez Betmomo à 2,15. Sous chaque pari, le code coupon : touchez-le pour le copier (1xBet et Bet360 ; indisponible chez Betmomo). Il faut placer les deux paris.'},
-    {t:38,k:['.sb-market'],h:'Le marché',x:'Le marché indique le type de pari : ici, le total de buts du match. Les deux paris portent sur le même match et la même période : c’est ce qui rend le gain certain.'},
-    {t:46,k:['.sb-calc'],tap:1,h:'Calculer la mise',x:'Touchez « Calculer mise » pour savoir combien miser sur chaque pari.'},
-    {t:53,k:['.tp-in'],h:'Votre budget',x:'Entrez votre budget total, par exemple 10 000 XOF.'},
-    {t:61,k:['.tp-row'],h:'La répartition',x:'L’application répartit pour vous : 5 181 XOF sur « Plus de 2,5 » chez 1xBet et 4 819 XOF sur « Moins de 2,5 » chez Betmomo.'},
-    {t:70,k:['.tp-gain'],h:'Le résultat',x:'S’il y a plus de 2,5 buts : 5 181 × 2,00 = 10 362 XOF. S’il y en a moins : 4 819 × 2,15 ≈ 10 361 XOF. Dans les deux cas, environ 361 XOF de gain pour 10 000 misés.'},
-    {t:81,k:[],h:'À retenir',x:'Placez les deux paris rapidement : les cotes changent vite. Vérifiez-les sur le site du bookmaker avant de valider. Jouez de façon responsable.'}];
-  var ATOMS=['.sb-id','.sb-pct','.sb-slips','.sb-market','.sb-calc','.tp-in','.tp-row','.tp-gain'];
-  function mmss(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+    {h:'Bienvenue',k:[],x:'Dans ce petit film, vous allez comprendre ce qu’est un SureBet et comment l’utiliser, même si vous n’avez jamais parié.'},
+    {h:'C’est quoi un SureBet ?',k:[],x:'Deux sites de paris ne sont pas d’accord sur un même match. En pariant sur les deux, vous gagnez un petit peu, quel que soit le résultat.'},
+    {h:'Voici une carte',k:[],x:'Voici une carte SureBet. Elle vous montre un match et les deux paris à faire.'},
+    {h:'Le match',k:['.sb-id'],x:'En haut, le match : l’équipe A contre l’équipe B. Touchez le nom d’une équipe pour le copier, puis cherchez ce match sur le site de paris.'},
+    {h:'Votre gain',k:['.sb-pct'],x:'Ce chiffre, plus 3,61 pour cent, c’est votre gain. Pour 100 francs misés, vous gagnez environ 3 francs 61, quoi qu’il arrive.',v:'Ce chiffre, plus trois virgule soixante et un pour cent, c’est votre gain. Pour cent francs misés, vous gagnez environ trois francs soixante et un, quoi qu’il arrive.'},
+    {h:'Les deux paris',k:['.sb-slips'],x:'Voici les deux paris. Le premier : plus de 2,5 buts, sur 1xBet, à la cote 2. Le deuxième : moins de 2,5 buts, sur Betmomo, à la cote 2,15.',v:'Voici les deux paris. Le premier : plus de deux virgule cinq buts, sur 1x Bet, à la cote deux. Le deuxième : moins de deux virgule cinq buts, sur Bet Momo, à la cote deux virgule quinze.'},
+    {h:'Pourquoi les deux ?',k:['.sb-market'],x:'Un match aura 3 buts ou plus, ou bien 2 buts ou moins. Un des deux paris gagne donc toujours. Voilà pourquoi il faut jouer les deux.',v:'Un match aura trois buts ou plus, ou bien deux buts ou moins. Un des deux paris gagne donc toujours. Voilà pourquoi il faut jouer les deux.'},
+    {h:'Les codes coupon',k:['.sb-slips'],x:'Sous chaque pari, un code coupon. Touchez-le pour le copier, puis collez-le sur le site de paris. Chez Betmomo, il n’est pas disponible.',v:'Sous chaque pari, un code coupon. Touchez-le pour le copier, puis collez-le sur le site de paris. Chez Bet Momo, il n’est pas disponible.'},
+    {h:'Calculer la mise',k:['.sb-calc'],tap:1,x:'Combien faut-il miser ? Touchez le bouton Calculer mise.'},
+    {h:'Votre budget',k:['.tp-in'],x:'Écrivez la somme que vous voulez utiliser. Par exemple, 50 000 francs.',v:'Écrivez la somme que vous voulez utiliser. Par exemple, cinquante mille francs.'},
+    {h:'La répartition',k:['.tp-row'],x:'L’application calcule pour vous : 25 904 francs sur le premier pari, et 24 096 francs sur le deuxième.',v:'L’application calcule pour vous : vingt-cinq mille neuf cent quatre francs sur le premier pari, et vingt-quatre mille quatre-vingt-seize francs sur le deuxième.'},
+    {h:'Le résultat',k:['.tp-gain'],x:'Si le match a 3 buts ou plus, vous récupérez environ 51 800 francs. S’il en a moins, aussi environ 51 800 francs. Vous avez misé 50 000 : vous gagnez environ 1 800 francs dans les deux cas.',v:'Si le match a trois buts ou plus, vous récupérez environ cinquante et un mille huit cents francs. S’il en a moins, aussi environ cinquante et un mille huit cents francs. Vous avez misé cinquante mille : vous gagnez environ mille huit cents francs dans les deux cas.'},
+    {h:'À retenir',k:[],x:'Attention : les cotes changent vite. Faites les deux paris rapidement et vérifiez les cotes sur le site avant de valider. Jouez avec modération. Et voilà : vous savez utiliser un SureBet !'}];
+  var N=SC.length,ATOMS=['.sb-id','.sb-pct','.sb-slips','.sb-market','.sb-calc','.tp-in','.tp-row','.tp-gain'];
+  function hasSpeech(){return 'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window}
+  function frVoice(){var v=speechSynthesis.getVoices()||[],f=null;v.forEach(function(x){var l=(x.lang||'').toLowerCase().replace('_','-');if(!f&&l==='fr-fr')f=x});if(!f)v.forEach(function(x){if(!f&&(x.lang||'').toLowerCase().indexOf('fr')===0)f=x});return f}
+  function waitVoice(){return new Promise(function(res){var n=0;(function p(){var v=frVoice();if(v||n++>16)return res(v);setTimeout(p,150)})()})}
   function tpCardHtml(){
     var bl=typeof bookLogo==='function'?bookLogo:function(b){return '<span>'+b+'</span>'},ct=typeof fmtCote==='function'?fmtCote:function(c){return Number(c).toFixed(2)};
     var sp=typeof sportBadge==='function'?sportBadge({sport:'foot'}):'';
     function slip(b,l,c,code){return '<div class="sb-slip">'+bl(b)+'<div class="sb-slip-label">'+l+'</div><div class="sb-slip-cote">'+ct(c)+'</div>'+(code?'<button type="button" class="sb-code" data-demo="1" data-code="'+code+'"><i class="fas fa-ticket-alt"></i><span>'+code+'</span><i class="fas fa-copy sb-copy"></i></button>':'<span class="sb-code off"><i class="fas fa-ticket-alt"></i><span>Code indisponible</span></span>')+'</div>'}
-    return '<div class="sb-card"><div class="sb-top"><div class="sb-id"><div class="sb-match"><span class="sb-team" data-demo="1" data-team="Équipe A">Équipe A</span><span class="sb-vs">vs</span><span class="sb-team" data-demo="1" data-team="Équipe B">Équipe B</span></div><div class="sb-league">'+sp+'Ligue exemple · Démo</div><div class="sb-when"><i class="fas fa-calendar-alt"></i>Aujourd’hui · 20:45</div></div><div class="sb-pct">+3.62%</div></div><div class="sb-slips" data-n="2" style="--n:2">'+slip('1xbet','Plus de 2.5',2,'1XDEMO24')+slip('betmomo','Moins de 2.5',2.15,'')+'</div><div class="sb-foot"><span class="sb-market">Total buts</span><button type="button" class="sb-calc"><i class="fas fa-calculator"></i><span>Calculer mise</span></button></div></div>';
+    return '<div class="sb-card"><div class="sb-top"><div class="sb-id"><div class="sb-match"><span class="sb-team" data-demo="1" data-team="Équipe A">Équipe A</span><span class="sb-vs">vs</span><span class="sb-team" data-demo="1" data-team="Équipe B">Équipe B</span></div><div class="sb-league">'+sp+'Ligue exemple · Démo</div><div class="sb-when"><i class="fas fa-calendar-alt"></i>Aujourd’hui · 20:45</div></div><div class="sb-pct">+3.61%</div></div><div class="sb-slips" data-n="2" style="--n:2">'+slip('1xbet','Plus de 2.5',2,'1XDEMO24')+slip('betmomo','Moins de 2.5',2.15,'')+'</div><div class="sb-foot"><span class="sb-market">Total buts</span><button type="button" class="sb-calc"><i class="fas fa-calculator"></i><span>Calculer mise</span></button></div></div>';
   }
   function tpInit(){if(tpInited)return;tpInited=true;$('tp-card').innerHTML=tpCardHtml()}
-  function tpStore(){try{localStorage.setItem(TPK,String(tpT))}catch(e){}}
-  function tpStored(){var v=0;try{v=parseFloat(localStorage.getItem(TPK)||'0')||0}catch(e){}return v}
+  function tpStore(){try{localStorage.setItem(TPK,String(tpIdx))}catch(e){}}
+  function tpStored(){var v=0;try{v=parseInt(localStorage.getItem(TPK)||'0',10)||0}catch(e){}return v}
   function tpHub(){
     var v=tpStored(),el=$('tp-sb-state');if(!el)return;
-    el.textContent=v>=TOTAL?'Terminé · revoir le mini film':v>1?'Reprendre à '+mmss(v)+' · '+mmss(TOTAL)+' au total':'Mini film · 1 min 30';
+    el.textContent=v>=N?'Terminé · revoir le mini film':v>0?'Reprendre à l’étape '+(v+1)+' sur '+N:'Mini film parlé · environ 2 min 30';
   }
+  function budgetText(n){return n?['5','50','500','5 000','50 000'][n-1]:'\u00a0'}
   function tpDraw(){
-    var i=0;SC.forEach(function(s,k){if(tpT>=s.t)i=k});var sc=SC[i],keep=sc.k||[];
+    var i=Math.min(tpIdx,N-1),sc=SC[i],keep=sc.k||[];
     document.querySelectorAll('#tp-stage .tp-tap').forEach(function(e){e.classList.remove('tp-tap')});
     ATOMS.forEach(function(sel){document.querySelectorAll('#tp-stage '+sel).forEach(function(el){
       var kept=!keep.length||keep.some(function(k){return el.matches(k)});el.classList.toggle('tp-dim',!kept)})});
     if(sc.tap){var b=document.querySelector('#tp-stage .sb-calc');if(b)b.classList.add('tp-tap')}
-    if(i!==tpIdx){tpIdx=i;$('tp-step').textContent='Étape '+(i+1)+' sur '+SC.length;$('tp-title').textContent=sc.h;$('tp-txt').textContent=sc.x;
-      var sub=$('tp-sub');sub.classList.remove('in');void sub.offsetWidth;sub.classList.add('in')}
-    $('tp-calc').hidden=tpT<53;
-    var ch=tpT<54?0:Math.min(5,Math.floor((tpT-54)/0.6)+1);
-    $('tp-budget').textContent=ch?(['1','10','100','1 000','10 000'][ch-1]||'10 000'):'\u00a0';
-    $('tp-res').hidden=tpT<61;
-    $('tp-fill').style.width=Math.min(100,tpT/TOTAL*100)+'%';
-    $('tp-time').textContent=mmss(tpT)+' / '+mmss(TOTAL);
-    $('tp-paused').hidden=tpOn||$('tp-film').hidden||tpT>=TOTAL;
+    $('tp-step').textContent='Étape '+(i+1)+' sur '+N;$('tp-title').textContent=sc.h;$('tp-txt').textContent=sc.x;
+    var sub=$('tp-sub');sub.classList.remove('in');void sub.offsetWidth;sub.classList.add('in');
+    $('tp-calc').hidden=i<9;$('tp-res').hidden=i<10;
+    if(i!==9)$('tp-budget').textContent=i>9?'50 000':'\u00a0';
+    $('tp-fill').style.width=((i+1)/N*100)+'%';$('tp-time').textContent='Étape '+(i+1)+' sur '+N;
+    $('tp-paused').hidden=tpOn||$('tp-film').hidden||tpIdx>=N;
   }
-  function tpShowStart(){
+  function typeBudget(tok){tpTyping.forEach(clearTimeout);tpTyping=[];$('tp-budget').textContent='\u00a0';
+    for(var n=1;n<=5;n++)(function(n){tpTyping.push(setTimeout(function(){if(tok===tpTok)$('tp-budget').textContent=budgetText(n)},700+n*650))})(n)}
+  function tpFail(){
+    tpOn=false;tpTok++;try{speechSynthesis.cancel()}catch(e){}
+    tpShowStart('La voix n’a pas pu démarrer : le tutoriel ne démarre jamais sans voix. Vérifiez le son de votre téléphone et réessayez.');
+  }
+  function speak(sc,tok){
+    try{speechSynthesis.cancel()}catch(e){}
+    var txt=sc.v||sc.x,u=new SpeechSynthesisUtterance(txt),done=false,fb;
+    u.lang='fr-FR';if(tpVoice)u.voice=tpVoice;u.rate=0.95;
+    function next(){if(done||tok!==tpTok||!tpOn)return;done=true;clearTimeout(fb);setTimeout(function(){if(tok===tpTok&&tpOn)tpScene(tpIdx+1)},900)}
+    u.onend=next;
+    u.onerror=function(ev){if(tok!==tpTok)return;if(ev&&(ev.error==='canceled'||ev.error==='interrupted'))return;tpFail()};
+    fb=setTimeout(next,txt.length*95+4000);
+    speechSynthesis.speak(u);
+  }
+  function tpScene(i){
+    tpTok++;var tok=tpTok;tpTyping.forEach(clearTimeout);tpTyping=[];
+    if(i>=N){tpIdx=N;tpOn=false;tpStore();tpHub();$('tp-fill').style.width='100%';$('tp-paused').hidden=true;
+      clearTimeout(tpEnd);tpEnd=setTimeout(function(){if(!$('tp-film').hidden)tpShowStart()},2500);return}
+    tpIdx=i;tpStore();tpDraw();if(i===9)typeBudget(tok);speak(SC[i],tok);
+  }
+  function tpPlay(){clearTimeout(tpEnd);if(tpIdx>=N)tpIdx=0;tpOn=true;tpScene(tpIdx)}
+  function tpPause(){if(!tpOn)return;tpOn=false;tpTok++;tpTyping.forEach(clearTimeout);try{speechSynthesis.cancel()}catch(e){}tpStore();tpDraw();tpHub()}
+  function tpShowStart(err){
     tpPause();$('tp-film').hidden=true;$('tp-start').hidden=false;
-    var v=tpStored();$('tp-go').textContent=v>=TOTAL?'Revoir le tuto':v>1?'Reprendre le tuto · '+mmss(v):'Démarrer le tuto';
+    var g=$('tp-go'),m=$('tp-voice-msg'),v=tpStored();
+    g.textContent=v>=N?'Revoir le tuto':v>0?'Reprendre le tuto · étape '+(v+1):'Démarrer le tuto';
+    if(!hasSpeech()){g.disabled=true;m.hidden=false;m.textContent='Ce navigateur ne permet pas la voix : le tutoriel ne peut pas démarrer sans voix. Ouvrez Starky Sports dans Chrome ou Safari.';return}
+    g.disabled=false;m.hidden=!err;if(err)m.textContent=err;
   }
   function tpStart(){
-    tpInit();$('tp-start').hidden=true;$('tp-film').hidden=false;
-    tpT=tpStored();if(tpT>=TOTAL)tpT=0;tpIdx=-1;tpPlay();
+    if(!hasSpeech())return tpShowStart();
+    /* le premier son doit être déclenché pendant le toucher (obligatoire sur iPhone) */
+    try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}
+    $('tp-go').disabled=true;
+    waitVoice().then(function(v){
+      $('tp-go').disabled=false;
+      if(!v)return tpShowStart('Aucune voix française n’est disponible sur cet appareil : le tutoriel ne peut pas démarrer sans voix. Installez une voix française dans les réglages de votre téléphone (Synthèse vocale).');
+      tpVoice=v;tpInit();$('tp-start').hidden=true;$('tp-voice-msg').hidden=true;$('tp-film').hidden=false;
+      tpIdx=tpStored();if(tpIdx>=N)tpIdx=0;tpPlay();
+    });
   }
-  function tpTick(){
-    var now=Date.now();tpT+=(now-tpLast)/1000;tpLast=now;
-    if(tpT>=TOTAL){tpT=TOTAL;tpPause();tpStore();tpDraw();tpHub();clearTimeout(tpEnd);tpEnd=setTimeout(function(){if(!$('tp-film').hidden)tpShowStart()},2200);return}
-    if(now-tpSave>1000){tpSave=now;tpStore()}
-    tpDraw();
-  }
-  function tpPlay(){clearTimeout(tpEnd);if(tpT>=TOTAL)tpT=0;tpOn=true;tpLast=Date.now();clearInterval(tpTimer);tpTimer=setInterval(tpTick,100);tpDraw()}
-  function tpPause(){if(tpOn){tpOn=false;clearInterval(tpTimer);tpStore();tpDraw();tpHub()}}
   window.starkyTuto={onSection:function(id){
     if(id==='tutosb'){tpShowStart()}
     else{tpPause();clearTimeout(tpEnd);if(id==='tutorial')tpHub()}
   }};
+  if(hasSpeech()&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',function(){});
   $('tp-go').addEventListener('click',tpStart);
-  $('tp-close').addEventListener('click',tpShowStart);
-  $('tp-restart').addEventListener('click',function(){tpT=0;tpIdx=-1;tpStore();tpPlay()});
-  $('tp-stage').addEventListener('click',function(e){if(e.target.closest('.sb-code'))return;tpOn?tpPause():tpPlay()});
+  $('tp-close').addEventListener('click',function(){tpShowStart()});
+  $('tp-restart').addEventListener('click',function(){tpIdx=0;tpStore();tpPlay()});
+  $('tp-stage').addEventListener('click',function(e){if(e.target.closest('.sb-code,.sb-team'))return;tpOn?tpPause():tpPlay()});
   document.addEventListener('visibilitychange',function(){if(document.hidden)tpPause()});
   $('tp-open-sb').addEventListener('click',function(){showSection('tutosb')});
   $('tp-open-abo').addEventListener('click',function(){showSection('tutoabo')});
   $('tpa-open').addEventListener('click',function(){window.starkyOpenEco()});
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-go]');if(b)showSection(b.dataset.go)});
   tpHub();
+  /* ---------- cadeaux (admin) : voir tous les utilisateurs, offrir un abonnement ---------- */
+  var gu=[];
+  function drawUsers(){
+    var ul=$('gf-list'),q=($('gf-q').value||'').trim().toLowerCase();ul.textContent='';
+    gu.filter(function(u){return !q||((u.full_name||'')+' '+(u.email||'')+' '+(u.phone||'')).toLowerCase().indexOf(q)>=0}).slice(0,200).forEach(function(u){
+      var li=mk('li','gf-row'),top=mk('div','gf-top'),tx=mk('div','gf-tx'),chip;
+      top.appendChild(mk('div','gf-av',(u.full_name||u.email||'?').charAt(0).toUpperCase()));
+      tx.append(mk('b','',u.full_name||u.email),mk('small','',u.email+(u.phone?' · '+u.phone:'')));top.appendChild(tx);
+      if(u.blocked)chip=mk('span','gf-chip bl','Bloqué');
+      else if(u.plan&&u.ends_at&&new Date(u.ends_at)>new Date())chip=mk('span','gf-chip on',(PN[u.plan]||u.plan));
+      else chip=mk('span','gf-chip','Gratuit');
+      top.appendChild(chip);li.appendChild(top);
+      var act=mk('div','gf-act'),sel=document.createElement('select');
+      [['daily','Journalier'],['weekly','Hebdomadaire'],['monthly','Mensuel'],['yearly','Annuel']].forEach(function(p){var o=document.createElement('option');o.value=p[0];o.textContent=p[1];if(p[0]==='monthly')o.selected=true;sel.appendChild(o)});
+      var go=mk('button','','Offrir');go.type='button';
+      go.addEventListener('click',function(){
+        var lab=sel.options[sel.selectedIndex].textContent;
+        if(!confirm('Offrir l’abonnement '+lab+' à '+(u.full_name||u.email)+' ?'))return;
+        go.disabled=true;
+        token().then(function(t){return api('/rest/v1/rpc/admin_give_gift',{m:'POST',tok:t,b:{p_user:u.id,p_plan:sel.value}})})
+          .then(function(){toast('Cadeau envoyé à '+(u.full_name||u.email)+'. Il l’activera depuis ses notifications.','success')})
+          .catch(function(e){toast(e.message,'error')}).then(function(){go.disabled=false});
+      });
+      act.append(sel,go);
+      if(u.blocked){var ub=mk('button','alt','Débloquer');ub.type='button';ub.addEventListener('click',function(){
+        if(!confirm('Débloquer le compte de '+(u.full_name||u.email)+' ?'))return;
+        token().then(function(t){return api('/rest/v1/rpc/admin_unblock',{m:'POST',tok:t,b:{p_user:u.id}})}).then(function(){toast('Compte débloqué.','success');loadUsers()}).catch(function(e){toast(e.message,'error')})});act.appendChild(ub)}
+      li.appendChild(act);ul.appendChild(li);
+    });
+    if(!ul.children.length)ul.appendChild(mk('li','ev-t','Aucun utilisateur.'));
+  }
+  function loadUsers(){
+    return token().then(function(t){return api('/rest/v1/rpc/admin_list_users',{m:'POST',tok:t,b:{}})}).then(function(r){gu=Array.isArray(r)?r:[];drawUsers()}).catch(function(e){toast(e.message,'error')});
+  }
+  $('menu-giftadm').addEventListener('click',function(){if(adm()){showSection('giftadm');loadUsers()}});
+  $('gf-q').addEventListener('input',drawUsers);
   /* session */
   var err=$('auth-err'),btn=$('auth-google-btn'),mode='in';
   function msg(t,good){err.textContent=t||'';err.className=good?'ok':''}
@@ -4936,8 +5038,8 @@ refresh();
   }
   function tab(m){
     mode=m;$('tab-in').classList.toggle('on',m==='in');$('tab-up').classList.toggle('on',m==='up');
-    $('form-in').hidden=m!=='in';$('form-up').hidden=m!=='up';
-    $('auth-google-btn-label').textContent=m==='in'?'Se connecter':'Créer mon compte';msg('');
+    $('form-in').hidden=m!=='in';$('form-up').hidden=m!=='up';$('form-rs').hidden=m!=='rs';
+    $('auth-google-btn-label').textContent=m==='in'?'Se connecter':m==='up'?'Créer mon compte':'Réinitialiser';msg('');
   }
   $('tab-in').addEventListener('click',function(){tab('in')});
   $('tab-up').addEventListener('click',function(){tab('up')});
@@ -4956,6 +5058,24 @@ refresh();
       .then(function(d){reset();save(toS(d));$('auth-pw').value='';show(em)})
       .catch(function(e){msg(e.message)}).then(done());
   }
+  function resetPw(){
+    var em=$('rs-email').value.trim().toLowerCase(),ph=$('rs-phone').value,sub=$('rs-sub').value,pw=$('rs-pw').value;
+    if(!RE.test(em))return msg('Entrez une adresse email valide.');
+    if(!/^\d{10}$/.test(ph))return msg('Le numéro doit contenir exactement 10 chiffres.');
+    if(!sub)return msg('Indiquez si vous avez un abonnement actif.');
+    if(pw.length<8)return msg('Mot de passe : 8 caractères minimum.');
+    if(pw!==$('rs-pw2').value)return msg('Les mots de passe ne correspondent pas.');
+    msg('');btn.classList.add('loading');
+    api('/rest/v1/rpc/reset_password',{m:'POST',b:{p_email:em,p_phone:ph,p_sub:sub==='yes',p_new:pw}}).then(function(r){
+      if(r==='ok'){tab('in');$('auth-email').value=em;['rs-pw','rs-pw2','rs-phone'].forEach(function(i){$(i).value=''});msg('Mot de passe modifié. Connectez-vous avec votre nouveau mot de passe.',true)}
+      else if(r==='blocked')msg('Ce compte est bloqué définitivement après trop d’essais.');
+      else if(r==='weak')msg('Mot de passe : 8 caractères minimum.');
+      else msg('Informations incorrectes. Après 5 essais incorrects, le compte est bloqué définitivement.');
+    }).catch(function(e){msg(e.message)}).then(done());
+  }
+  $('open-reset').addEventListener('click',function(){tab('rs')});
+  $('rs-back').addEventListener('click',function(){tab('in')});
+  $('rs-phone').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,10)});
   function signup(){
     var n=$('su-name').value.trim(),em=$('su-email').value.trim().toLowerCase(),ph=$('su-phone').value,pw=$('su-pw').value;
     if(n.length<3)return msg('Entrez votre nom et prénom.');
@@ -4972,7 +5092,7 @@ refresh();
       })
       .catch(function(e){msg(e.message)}).then(done());
   }
-  btn.addEventListener('click',function(){mode==='in'?login():signup()});
+  btn.addEventListener('click',function(){mode==='in'?login():mode==='up'?signup():resetPw()});
   ['auth-email','auth-pw'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')login()})});
   window.starkyAuth={signOut:function(){
     var t=sess&&sess.access_token;if(t)api('/auth/v1/logout',{m:'POST',tok:t}).catch(function(){});
