@@ -1783,6 +1783,35 @@ body{top:0;right:0;bottom:0;left:0;width:auto;height:auto}   /* au lieu de 100vh
 .bottom-nav{bottom:0;height:var(--dock);padding-bottom:env(safe-area-inset-bottom,0px)}
 .bottom-nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:80px;background:var(--nav-bg)}
 .tp-voice-msg{margin:0;padding:12px 14px;border-radius:14px;background:rgba(255,77,109,.14);border:1px solid rgba(255,77,109,.4);color:var(--text);font-size:13px;line-height:1.5;text-align:center}.tp-voice-msg[hidden]{display:none}.tp-go:disabled{opacity:.45}
+.sb-notice{margin:2px 0 12px;padding:12px 14px;border-radius:16px;background:rgba(245,184,46,.13);border:1px solid rgba(245,184,46,.5);color:var(--text);font-size:12.5px;line-height:1.5}
+.sb-notice b{display:flex;align-items:center;gap:7px;margin-bottom:6px;font-size:13.5px;color:#F5B82E}
+.sb-notice ul{margin:0;padding-left:18px}.sb-notice li{margin:3px 0}
+.sb-foot-r{display:flex;align-items:center;gap:6px;flex:none}
+.sb-flag{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:8px 6px;color:var(--text-muted);font:700 11.5px 'DM Sans',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sb-flag:active{color:#ff4d6d}
+.sb-pct.hot{color:#F5B82E}.sb-pct.hot i{font-size:.8em;margin-right:2px}
+.rp-fab{position:fixed;right:14px;bottom:calc(var(--dock) + 14px);z-index:90;width:46px;height:46px;border:0;border-radius:50%;background:var(--grad);color:#fff;font-size:18px;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.auth-locked .rp-fab,body[data-sec="tutosb"] .rp-fab{display:none}
+.rp-modal{position:fixed;inset:0;z-index:8500;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+.rp-modal[hidden]{display:none}
+.rp-sheet{width:100%;max-width:560px;max-height:92%;overflow:auto;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:var(--solid);color:var(--text);animation:tpIn .28s both}
+.rp-sheet h2{margin:0 0 6px;font-size:18px}.rp-ctx{margin:0 0 12px;font-size:12.5px;line-height:1.45;color:var(--text-muted)}
+.rp-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.rp-opt{text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--solid2);color:var(--text);font:600 13.5px 'DM Sans',sans-serif;cursor:pointer}
+.rp-opt.on{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent)}
+#rp-msg{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--solid2);color:var(--text);font:600 14px 'DM Sans',sans-serif;resize:none;outline:0;-webkit-user-select:text;user-select:text}
+.rp-err{min-height:18px;margin:8px 0 6px;font-size:12.5px;color:#ff6b6b}
+.rp-btns{display:flex;gap:10px}.rp-btns button{flex:1;border:0;border-radius:14px;padding:14px;font:800 14px 'DM Sans',sans-serif;cursor:pointer;background:var(--solid2);color:var(--text);border:1px solid var(--border)}
+.rp-btns button.main{background:var(--grad);color:#fff;border:0}.rp-btns button:disabled{opacity:.5}
+#menu-bugadm[hidden]{display:none}
+.bg-tabs{display:flex;gap:8px;margin-bottom:12px}.bg-tabs button{flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--border);background:var(--solid);color:var(--text-muted);font:700 13px 'DM Sans',sans-serif;cursor:pointer}.bg-tabs button.on{border-color:var(--primary);color:var(--primary)}
+.bg-card{padding:14px;border-radius:16px;background:var(--solid);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.bg-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bg-head small{margin-left:auto;font-size:11px;color:var(--text-muted)}
+.bg-chip{font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;background:rgba(127,127,160,.18);color:var(--text-muted)}.bg-chip.flag{background:rgba(245,184,46,.2);color:#F5B82E}.bg-chip.bug{background:rgba(255,77,109,.18);color:#ff6b86}.bg-chip.new{background:rgba(47,123,255,.2);color:#4d8dff}
+.bg-card b{font-size:14px;color:var(--text)}.bg-card p{margin:0;font-size:13px;line-height:1.5;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.bg-ref{padding:8px 10px;border-radius:10px;background:var(--solid2);font-size:12px;line-height:1.5;color:var(--text-muted)}
+.bg-by{font-size:11.5px;color:var(--text-muted);overflow-wrap:anywhere}
+.bg-act{display:flex;gap:8px}.bg-act button{flex:1;border:0;border-radius:12px;padding:10px;font:800 12.5px 'DM Sans',sans-serif;color:#fff;background:var(--grad);cursor:pointer}.bg-act button.alt{background:#c0392b}
 </style>
 </head>
 <body>
@@ -1865,6 +1894,14 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
 
 <div id="paywall" class="paywall" hidden role="dialog" aria-modal="true" aria-labelledby="pw-title"><div class="pw-card"><div class="pw-ico"><i class="fas fa-lock"></i></div><h2 id="pw-title"></h2><p id="pw-msg"></p><button type="button" class="pw-btn main" id="pw-go">Voir les abonnements</button><button type="button" class="pw-btn" id="pw-back">Plus tard</button></div></div>
 <div id="terms-page" class="paywall" hidden role="dialog" aria-modal="true" aria-labelledby="tm-h"><div class="pw-card tm"><h2 id="tm-h">Conditions d’utilisation</h2><div class="tm-body" id="tm-body"></div><button type="button" class="pw-btn main" id="tm-ok">J’accepte</button><button type="button" class="pw-btn" id="tm-close">Fermer</button></div></div>
+<button type="button" class="rp-fab" id="rp-fab" aria-label="Rapport d’erreur ou de bug" title="Rapport d’erreur"><i class="fas fa-bug"></i></button>
+<div id="rp-modal" class="rp-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rp-title"><div class="rp-sheet">
+    <h2 id="rp-title"></h2><p class="rp-ctx" id="rp-ctx"></p>
+    <div class="rp-opts" id="rp-opts"></div>
+    <textarea id="rp-msg" rows="4" maxlength="1000"></textarea>
+    <p class="rp-err" id="rp-err" role="alert"></p>
+    <div class="rp-btns"><button type="button" id="rp-cancel">Annuler</button><button type="button" class="main" id="rp-send">Envoyer</button></div>
+</div></div>
 <!-- MODALS AVATAR -->
 <div class="av-viewer-modal" id="av-viewer-modal">
     <div class="av-viewer-content">
@@ -1948,6 +1985,11 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
     <div id="icegame-section" class="section">
         <div class="scroll-section">
             <div class="sb-wrap">
+                <div class="sb-notice"><b><i class="fas fa-exclamation-triangle"></i> Avant de parier</b><ul>
+                    <li>Vérifiez l’<strong>heure du match</strong> avant de parier. Évitez les matchs qui commencent dans <strong>moins de 15 min</strong>.</li>
+                    <li>Vérifiez que les <strong>marchés chargés via les codes</strong> correspondent bien à ceux de la carte : l’IA se trompe souvent.</li>
+                    <li>Méfiez-vous des opportunités <strong>à plus de 12 %</strong> : ce sont souvent des erreurs.</li>
+                    <li>Un doute ? Touchez <strong>Signaler</strong> sur la carte.</li></ul></div>
                 <div class="sb-bar">
                     <div><b id="sb-stat-total">—</b> opportunités · max <b class="pos" id="sb-stat-max">—</b> · <span id="sb-stat-updated">—</span></div>
                     <button type="button" class="sb-sort" id="sb-sort">Profit ↓</button>
@@ -1979,6 +2021,15 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
                 </div>
                 <div class="sub-status" id="sub-status"><b>Aucun abonnement actif</b>Le paiement se fait dans Starky-ECO › Services › Starky-Sports. Il est validé ici automatiquement.</div><div class="plans-grid"><div class="plan-card"><div class="plan-period">Journalier</div><div class="plan-price"><span class="plan-price-amount">500</span><span class="plan-price-unit">FCFA / jour</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Pronostics</li><li><i class="fas fa-check"></i> Pronostics premium</li></ul><button type="button" class="plan-cta btn" data-plan="daily">S’abonner dans Starky-ECO</button></div><div class="plan-card"><div class="plan-period">Hebdomadaire</div><div class="plan-price"><span class="plan-price-amount">3 000</span><span class="plan-price-unit">FCFA / semaine</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan journalier</li><li><i class="fas fa-check"></i> SureBet</li></ul><button type="button" class="plan-cta btn" data-plan="weekly">S’abonner dans Starky-ECO</button></div><div class="plan-card featured"><div class="plan-badge">Populaire</div><div class="plan-period">Mensuel</div><div class="plan-price"><span class="plan-price-amount">10 000</span><span class="plan-price-unit">FCFA / mois</span></div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan hebdomadaire</li><li><i class="fas fa-check"></i> Combinés premium</li></ul><button type="button" class="plan-cta btn primary" data-plan="monthly">S’abonner dans Starky-ECO</button></div><div class="plan-card"><div class="plan-period">Annuel</div><div class="plan-price"><span class="plan-price-amount">100 000</span><span class="plan-price-unit">FCFA / an</span></div><div class="plan-save">20 000 FCFA économisés</div><ul class="plan-features"><li><i class="fas fa-check"></i> Tout le plan mensuel</li><li><i class="fas fa-check"></i> Le meilleur prix</li></ul><button type="button" class="plan-cta btn" data-plan="yearly">S’abonner dans Starky-ECO</button></div></div>
             </div>
+        </div>
+    </div>
+
+    <!-- BUG (admin) -->
+    <div id="bugadm-section" class="section">
+        <div class="scroll-section" style="padding:15px;">
+            <button type="button" class="tp-back" data-go="interface"><i class="fas fa-arrow-left"></i> Paramètres</button>
+            <div class="bg-tabs" id="bg-tabs"><button type="button" class="on" data-f="nouveau">Nouveaux</button><button type="button" data-f="traite">Traités</button><button type="button" data-f="all">Tous</button></div>
+            <ul class="gf-list" id="bg-list"></ul>
         </div>
     </div>
 
@@ -2098,6 +2149,11 @@ try{var av=localStorage.getItem('starky_anim');if(av==='0'||(av===null&&matchMed
                     <div class="side-item" id="menu-secrets">
                         <div class="side-item-icon"><i class="fas fa-lock"></i></div>
                         <div class="side-item-info"><div class="side-item-text">Secrets</div><div class="side-item-desc">Codes promo &amp; avantages</div></div>
+                        <i class="fas fa-chevron-right side-item-arrow"></i>
+                    </div>
+                    <div class="side-item" id="menu-bugadm" hidden>
+                        <div class="side-item-icon"><i class="fas fa-bug"></i></div>
+                        <div class="side-item-info"><div class="side-item-text">Bug</div><div class="side-item-desc">Signalements et rapports</div></div>
                         <i class="fas fa-chevron-right side-item-arrow"></i>
                     </div>
                     <div class="side-item" id="menu-giftadm" hidden>
@@ -2391,6 +2447,7 @@ const SECTION_TITLES = {
     tutosb       : 'Tutoriel SureBet',
     tutoabo      : 'Tutoriel Abonnement',
     giftadm      : 'Cadeaux',
+    bugadm       : 'Bug',
     subscription : 'Abonnement',
     terms        : 'Conditions',
     about        : 'À propos'
@@ -4344,6 +4401,7 @@ function card(s) {
     const market = [s.marche, s.period && s.period !== 'MATCH' ? s.period : ''].filter(Boolean).join(' · ');
     const league = [s.champ, s.country].filter(Boolean).join(' · ');
     const when = quand(s);
+    const snap = { id: s.id, team1: s.team1, team2: s.team2, profit_pct: s.profit_pct, marche: market, when: when, issues: iss.map(i => ({ b: i.bookmaker, l: i.label || i.key, c: i.cote, code: i.code_coupon || null })) };
     return `<div class="sb-card">
         <div class="sb-top">
             <div class="sb-id">
@@ -4351,12 +4409,12 @@ function card(s) {
                 <div class="sb-league">${sportBadge(s)}${escapeHtml(league)}${s.inversed ? '<span class="sb-badge">inversé</span>' : ''}</div>
                 ${when ? `<div class="sb-when"><i class="fas fa-calendar-alt"></i>${escapeHtml(when)}</div>` : ''}
             </div>
-            <div class="sb-pct">+${s.profit_pct.toFixed(2)}%</div>
+            <div class="sb-pct${s.profit_pct > 12 ? ' hot' : ''}"${s.profit_pct > 12 ? ' title="Profit élevé : vérifiez bien les marchés"' : ''}>${s.profit_pct > 12 ? '<i class="fas fa-exclamation-triangle"></i>' : ''}+${s.profit_pct.toFixed(2)}%</div>
         </div>
         <div class="sb-slips" data-n="${n}" style="--n:${n}">${slips}</div>
         <div class="sb-foot">
             <span class="sb-market" title="${escapeHtml(market)}">${escapeHtml(market || '—')}</span>
-            <button type="button" class="sb-calc" data-sb="${s.id}"><i class="fas fa-calculator"></i><span>Calculer mise</span></button>
+            <span class="sb-foot-r"><button type="button" class="sb-flag" data-flag="${escapeHtml(JSON.stringify(snap))}" title="Signaler un problème"><i class="fas fa-flag"></i><span>Signaler</span></button><button type="button" class="sb-calc" data-sb="${s.id}"><i class="fas fa-calculator"></i><span>Calculer mise</span></button></span>
         </div></div>`;
 }
 const SPORT_UI = { foot: ['Foot', '<i class="fas fa-futbol"></i>'], hockey: ['Hockey', '<i class="fas fa-hockey-puck"></i>'], tennis: ['Tennis', '<span class="icon-mask icon-tennis"></span>'] };
@@ -4746,7 +4804,7 @@ refresh();
 
   /* badge (Paramètres uniquement) : jaune = journalier/hebdo, vert = mensuel/annuel, bleu = admin */
   function paint(){
-    var ok=on(),pb=$('account-plan-badge'),ss=$('sub-status'),ea=$('ev-admin'),ge=$('menu-giftadm');if(ea)ea.hidden=!adm();if(ge)ge.hidden=!adm();
+    var ok=on(),pb=$('account-plan-badge'),ss=$('sub-status'),ea=$('ev-admin'),ge=$('menu-giftadm'),bm=$('menu-bugadm');if(ea)ea.hidden=!adm();if(ge)ge.hidden=!adm();if(bm)bm.hidden=!adm();
     if(pb){
       pb.className='account-plan-badge'+(ok?' seal-on':'');pb.textContent='';
       if(ok){
@@ -4777,7 +4835,7 @@ refresh();
     var g=gen;loadPlans();loadEvents();
     return token().then(function(t){return api('/rest/v1/rpc/my_access',{m:'POST',tok:t,b:{}})}).then(function(r){
       if(g!==gen)return;
-      var x=Array.isArray(r)?r[0]:r;A=window.starkyAccess=x&&x.active?x:{active:false};paint();enforce();drawEvents();
+      var x=Array.isArray(r)?r[0]:r;A=window.starkyAccess=x&&x.active?x:{active:false};paint();enforce();drawEvents();if(adm())loadBugCount();
     }).catch(function(){});
   }
 
@@ -4971,6 +5029,7 @@ refresh();
     });
   }
   window.starkyTuto={onSection:function(id){
+    document.body.dataset.sec=id;
     if(id==='tutosb'){tpShowStart()}
     else{tpPause();clearTimeout(tpEnd);if(id==='tutorial')tpHub()}
   }};
@@ -5021,6 +5080,86 @@ refresh();
   }
   $('menu-giftadm').addEventListener('click',function(){if(adm()){showSection('giftadm');loadUsers()}});
   $('gf-q').addEventListener('input',drawUsers);
+  /* ---------- signalements (cartes SureBet) et rapports de bug (bouton flottant) ---------- */
+  var RP={mode:'bug',ref:null,reason:''};
+  var FLAGS=['Heure du match incorrecte','Le match a déjà commencé','Marché ou issue qui ne correspond pas','Cote différente chez le bookmaker','Code coupon incorrect ou invalide','Profit irréaliste (trop élevé)','Équipe ou compétition incorrecte','Autre'];
+  var BUGTYPES=['Bug de l’application','Erreur dans les données','Problème d’affichage','Autre'];
+  function rpErr(t){$('rp-err').textContent=t||''}
+  function openRp(mode,ref){
+    RP.mode=mode;RP.ref=ref||null;RP.reason='';
+    $('rp-title').textContent=mode==='flag'?'Signaler cette opportunité':'Rapport d’erreur ou de bug';
+    $('rp-ctx').textContent=ref?ref.team1+' vs '+ref.team2+' · +'+Number(ref.profit_pct).toFixed(2)+' %':'Décrivez le problème rencontré : l’administrateur le verra.';
+    var box=$('rp-opts');box.textContent='';
+    (mode==='flag'?FLAGS:BUGTYPES).forEach(function(t){
+      var b=mk('button','rp-opt',t);b.type='button';b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){RP.reason=t;rpErr('');box.querySelectorAll('.rp-opt').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})});
+      box.appendChild(b);
+    });
+    $('rp-msg').value='';$('rp-msg').placeholder=mode==='flag'?'Précisions (facultatif)':'Décrivez le bug ou l’erreur : que s’est-il passé ?';
+    rpErr('');$('rp-send').disabled=false;$('rp-modal').hidden=false;
+  }
+  $('rp-fab').addEventListener('click',function(){openRp('bug')});
+  $('rp-cancel').addEventListener('click',function(){$('rp-modal').hidden=true});
+  $('rp-modal').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
+  document.addEventListener('click',function(e){
+    var f=e.target.closest&&e.target.closest('.sb-flag[data-flag]');if(!f)return;
+    var ref=null;try{ref=JSON.parse(f.getAttribute('data-flag'))}catch(x){}
+    if(ref)openRp('flag',ref);
+  });
+  $('rp-send').addEventListener('click',function(){
+    var b=this,m=$('rp-msg').value.trim();
+    if(!RP.reason)return rpErr(RP.mode==='flag'?'Choisissez un motif.':'Choisissez le type de problème.');
+    if(RP.mode==='bug'&&m.length<10)return rpErr('Décrivez le problème en quelques mots (10 caractères minimum).');
+    if(RP.reason==='Autre'&&m.length<5)return rpErr('Précisez le problème dans le message.');
+    rpErr('');b.disabled=true;
+    token().then(function(t){return api('/rest/v1/bug_reports',{m:'POST',tok:t,b:{
+      kind:RP.mode==='flag'?'signalement':'bug',reason:RP.reason,message:m||null,ref:RP.ref,
+      page:(typeof currentSection!=='undefined'?currentSection:null),ua:navigator.userAgent.slice(0,200)}})})
+    .then(function(){$('rp-modal').hidden=true;toast(RP.mode==='flag'?'Merci, votre signalement a été envoyé.':'Merci, votre rapport a été envoyé.','success')})
+    .catch(function(e){rpErr(/too_many/.test(e.message)?'Trop de rapports aujourd’hui. Réessayez demain.':e.message);b.disabled=false});
+  });
+  /* section Bug (administrateur uniquement) */
+  var BGD=[],bgF='nouveau';
+  function loadBugCount(){
+    return token().then(function(t){return api('/rest/v1/bug_reports?select=id&status=eq.nouveau&limit=200',{tok:t})}).then(function(r){
+      var n=Array.isArray(r)?r.length:0,d=document.querySelector('#menu-bugadm .side-item-desc');
+      if(d)d.textContent=n?n+' nouveau'+(n>1?'x':'')+' rapport'+(n>1?'s':''):'Aucun nouveau rapport';
+    }).catch(function(){});
+  }
+  function drawBugs(){
+    var ul=$('bg-list');ul.textContent='';
+    BGD.filter(function(r){return bgF==='all'||r.status===bgF}).forEach(function(r){
+      var c=mk('li','bg-card'),h=mk('div','bg-head');
+      h.append(mk('span','bg-chip '+(r.kind==='signalement'?'flag':'bug'),r.kind==='signalement'?'Signalement':'Bug'));
+      if(r.status==='nouveau')h.append(mk('span','bg-chip new','Nouveau'));
+      h.append(mk('small','',fdt(r.created_at)));c.appendChild(h);
+      c.appendChild(mk('b','',r.reason));
+      if(r.message)c.appendChild(mk('p','',r.message));
+      var f=r.ref;
+      if(f&&f.team1){
+        var t='Match : '+f.team1+' vs '+f.team2+' · +'+Number(f.profit_pct).toFixed(2)+' %'+(f.marche?' · '+f.marche:'')+(f.when?' · '+f.when:'');
+        (f.issues||[]).forEach(function(i){t+='\n• '+i.l+' · '+i.b+' @ '+i.c+(i.code?' · code '+i.code:'')});
+        c.appendChild(mk('div','bg-ref',t)).style.whiteSpace='pre-wrap';
+      }
+      c.appendChild(mk('div','bg-by',(r.user_name||'—')+' · '+(r.user_email||'—')+(r.page?' · section '+r.page:'')));
+      var a=mk('div','bg-act'),ok=mk('button','',r.status==='nouveau'?'Marquer traité':'Rouvrir'),del=mk('button','alt','Supprimer');ok.type=del.type='button';
+      ok.addEventListener('click',function(){
+        var s=r.status==='nouveau'?'traite':'nouveau';
+        token().then(function(t){return api('/rest/v1/bug_reports?id=eq.'+encodeURIComponent(r.id),{m:'PATCH',tok:t,b:{status:s,handled_at:s==='traite'?new Date().toISOString():null}})}).then(function(){loadBugs()}).catch(function(e){toast(e.message,'error')});
+      });
+      del.addEventListener('click',function(){
+        if(!confirm('Supprimer ce rapport ?'))return;
+        token().then(function(t){return api('/rest/v1/bug_reports?id=eq.'+encodeURIComponent(r.id),{m:'DELETE',tok:t})}).then(function(){loadBugs()}).catch(function(e){toast(e.message,'error')});
+      });
+      a.append(ok,del);c.appendChild(a);ul.appendChild(c);
+    });
+    if(!ul.children.length)ul.appendChild(mk('li','ev-t','Aucun rapport.'));
+  }
+  function loadBugs(){
+    return token().then(function(t){return api('/rest/v1/bug_reports?select=*&order=created_at.desc&limit=200',{tok:t})}).then(function(r){BGD=Array.isArray(r)?r:[];drawBugs();loadBugCount()}).catch(function(e){toast(e.message,'error')});
+  }
+  document.querySelectorAll('#bg-tabs button').forEach(function(b){b.addEventListener('click',function(){bgF=b.dataset.f;document.querySelectorAll('#bg-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});drawBugs()})});
+  $('menu-bugadm').addEventListener('click',function(){if(adm()){showSection('bugadm');loadBugs()}});
   /* session */
   var err=$('auth-err'),btn=$('auth-google-btn'),mode='in';
   function msg(t,good){err.textContent=t||'';err.className=good?'ok':''}
